@@ -1,3 +1,4 @@
+/* (c) 2026 LePetitHumain. All rights reserved. https://playmypethuman.com/legal/ */
 :root { --feuille: #fff8ea; --encre: #43203f; --doux: #6d4b69; --corail: #e2485b; --corail-fonce: #b92840; --jaune: #ffcb4d; --rebond: cubic-bezier(.3, 1.6, .5, 1); color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: #bfe6f7 url(media/fond.jpg) center top / cover no-repeat fixed; color: var(--encre); font: 18px/1.6 "Trebuchet MS", "Lucida Grande", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
@@ -21,3 +22,4 @@ main { max-width: 860px; margin: 6px auto 50px; padding: 0 16px; }
 .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
 .perso { height: 240px; width: auto; margin: 0 auto 14px; }
 @media (max-width: 520px) { .haut img { height: 46px; } }
+.bas { width: fit-content; max-width: calc(100% - 32px); margin: -26px auto 40px; padding: 6px 18px; border-radius: 16px; background: var(--feuille); text-align: center; font-size: 15px; color: var(--encre); } .bas a { font-weight: 700; text-underline-offset: 3px; }

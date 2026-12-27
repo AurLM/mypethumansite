@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- (c) 2026 LePetitHumain. All rights reserved. This page is not open source: do not copy its code, texts or pictures. What you can do: https://playmypethuman.com/legal/ -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,10 +14,12 @@
 <meta property="og:description" content="You abducted a human, now take care of it! A slow, cosy pet sim, coming soon to Steam.">
 <meta property="og:image" content="https://playmypethuman.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="copyright" content="© 2026 LePetitHumain. All rights reserved.">
+<meta name="tdm-reservation" content="1">
 <meta name="theme-color" content="#bfe6f7">
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/icone-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "My Pet Human", "alternateName": ["mypethuman", "Mon humain de compagnie"], "url": "https://playmypethuman.com/"}, {"@type": "VideoGame", "name": "My Pet Human", "alternateName": "Mon humain de compagnie", "url": "https://playmypethuman.com/", "image": "https://playmypethuman.com/media/share.jpg", "description": "You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday.", "genre": ["Life simulation", "Pet simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "playMode": "https://schema.org/SinglePlayer", "author": {"@type": "Organization", "name": "LePetitHumain"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "My Pet Human", "alternateName": ["mypethuman", "Mon humain de compagnie"], "url": "https://playmypethuman.com/"}, {"@type": "VideoGame", "name": "My Pet Human", "alternateName": "Mon humain de compagnie", "url": "https://playmypethuman.com/", "image": "https://playmypethuman.com/media/share.jpg", "description": "You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday.", "genre": ["Life simulation", "Pet simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "playMode": "https://schema.org/SinglePlayer", "author": {"@type": "Organization", "name": "LePetitHumain"}, "copyrightHolder": {"@type": "Organization", "name": "LePetitHumain"}, "copyrightYear": 2026, "copyrightNotice": "© 2026 LePetitHumain. All rights reserved."}]}</script>
 <script>document.documentElement.className = "js";</script>
 <style>
 /* Layout idea: the game's sky behind, big cream sheets on it, the game's own colours (plum, coral, teal, yellow) and its round friendly letters.
@@ -667,7 +670,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
       <summary><span class="en">19 languages</span><span class="fr">19 langues</span></summary>
       <p style="padding-bottom:20px">English, Français, Español, Português, Português (Brasil), Italiano, Deutsch, Nederlands, Svenska, Polski, Русский, Українська, Türkçe, Bahasa Indonesia, Tiếng Việt, 简体中文, 繁體中文, 日本語, 한국어</p>
     </details>
-    <p class="bas">© 2026 LePetitHumain · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span> · <a class="lien" href="feedback/" data-langue><span class="en">Send me feedback</span><span class="fr">Donnez-moi votre avis</span></a></p>
+    <p class="bas">© 2026 LePetitHumain. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span> · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span> · <a class="lien" href="feedback/" data-langue><span class="en">Send me feedback</span><span class="fr">Donnez-moi votre avis</span></a> · <a class="lien" href="legal/" data-legal><span class="en">Legal</span><span class="fr">Mentions légales</span></a></p>
     <p><span class="en">Trailer music: “Subtle Motion” by VitMatNotes.</span><span class="fr">Musique de la bande-annonce : « Subtle Motion » de VitMatNotes.</span> <span class="en">Logos: Font Awesome Free (CC BY 4.0).</span><span class="fr">Logos : Font Awesome Free (CC BY 4.0).</span></p>
   </div>
 </footer>
@@ -794,7 +797,7 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
     document.title = langue === "fr" ? "Mon humain de compagnie – un jeu de vie tout doux sur PC" : "My Pet Human – a cozy life sim game for PC";
     $$(".langues button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); });
     $$("form.liste").forEach(function (f) { f.querySelector("input[type=email]").placeholder = langue === "fr" ? "nom@exemple.fr" : "name@example.com"; f.redit(); });
-    $$("[data-langue]").forEach(function (a) { a.href = "feedback/" + (langue === "fr" ? "?l=fr" : ""); });
+    $$("[data-langue]").forEach(function (a) { a.href = "feedback/" + (langue === "fr" ? "?l=fr" : ""); }); $$("[data-legal]").forEach(function (a) { a.href = "legal/" + (langue === "fr" ? "?l=fr" : ""); });
     [].forEach.call(piste.children, function (b, k) { b.setAttribute("aria-label", T[langue].vues[k]); });
   }
   $$(".langues button").forEach(function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
