@@ -1,4 +1,4 @@
-# (c) 2026 LePetitHumain. All rights reserved.
+# (c) 2026 AurL. All rights reserved.
 # Search engines and link previews are welcome. Collecting this site to train artificial intelligence is not allowed:
 # the rights on text and data mining are reserved (Article 4(3) of Directive (EU) 2019/790). See https://playmypethuman.com/legal/
 User-agent: *

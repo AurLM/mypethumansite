@@ -1,4 +1,4 @@
-// (c) 2026 LePetitHumain. All rights reserved. https://playmypethuman.com/legal/
+// (c) 2026 AurL. All rights reserved. https://playmypethuman.com/legal/
 // Every link of the site, in one place. Paste an address between the quotes and it appears everywhere: the cards of the main page and the pages /discord/, /kofi/ and /patreon/ that the game opens.
 // While a line is empty, the site says "Soon".
 var LIENS = {
