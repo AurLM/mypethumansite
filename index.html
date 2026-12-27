@@ -147,9 +147,26 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .cadre { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(16px, 2.4vw, 28px); border: clamp(5px, .8vw, 9px) solid #fff; overflow: hidden; background: var(--voile); box-shadow: 0 30px 60px -30px rgba(67, 32, 63, .5); transition: transform .5s var(--lent); will-change: transform; }
 .cadre img, .cadre video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cadre [hidden] { display: none; }
-.lecture { position: absolute; left: 50%; bottom: clamp(14px, 3vw, 30px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px 0 18px; border-radius: 16px; background: var(--jaune); font-size: 16px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 0 #d99e1c, 0 14px 30px -10px rgba(67, 32, 63, .5); transition: transform .3s var(--rebond); }
-.lecture:hover { transform: translateX(-50%) scale(1.07) rotate(-1.5deg); }
-.lecture::before { content: ""; border-left: 12px solid var(--encre); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+/* the whole picture is the play button: it darkens and the round button appears, like a video about to start */
+.cadre img { transition: transform .9s var(--lent); }
+.lecture { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; border: 0; padding: 0; border-radius: 0; background: rgba(32, 12, 32, 0); cursor: pointer; transition: background .4s ease; }
+.lecture:focus-visible { outline-color: #fff; outline-offset: -10px; }
+.jouer { position: relative; display: grid; place-items: center; width: clamp(68px, 9.5vw, 116px); aspect-ratio: 1; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); transition: opacity .3s ease, transform .45s var(--rebond), background .3s ease; }
+.jouer svg { width: 40%; margin-left: 7%; }
+.pour-lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .jouer { opacity: 0; transform: scale(.75); }
+  .lecture:hover, .lecture:focus-visible { background: rgba(32, 12, 32, .58); }
+  .lecture:hover .jouer, .lecture:focus-visible .jouer { opacity: 1; transform: none; }
+  .cadre:hover img { transform: scale(1.035); }
+}
+@media (hover: none), (pointer: coarse) { .lecture { background: rgba(32, 12, 32, .16); } .jouer { background: rgba(32, 12, 32, .38); } }
+.lecture:active .jouer { transform: scale(.93); }
+.lecture.charge { background: rgba(32, 12, 32, .72); cursor: progress; }
+.lecture.charge .jouer { opacity: 1; transform: none; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .25); }
+.lecture.charge .jouer::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: #fff; animation: tourne .8s linear infinite; }
+@keyframes tourne { to { transform: rotate(1turn); } }
 
 /* the numbers, each in one of the game's colours */
 .chiffres { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: clamp(40px, 6vw, 70px); text-align: center; }
@@ -285,9 +302,11 @@ footer details[open] summary::after { transform: rotate(45deg); }
 footer .bas { margin-top: 22px; }
 
 /* Socials and Feedback in the top bar, the three buttons of the opening, the cards */
-.onglets { display: flex; gap: 6px; }
-.onglets a { padding: 8px 12px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background .2s; }
-.onglets a:hover { background: var(--jaune); }
+.onglets { display: flex; gap: 10px; }
+.onglets a { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; background: var(--jaune); box-shadow: 0 4px 0 #d99e1c; transition: transform .15s var(--lent), box-shadow .15s var(--lent); }
+.onglets a + a { background: var(--sarcelle); color: #fff; box-shadow: 0 4px 0 #0f5c56; }
+.onglets a:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #d99e1c; } .onglets a + a:hover { box-shadow: 0 6px 0 #0f5c56; }
+.onglets a:active, .onglets a + a:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(67, 32, 63, .4); }
 .langues i { font-style: normal; }
 .coup { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
 .bouton { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px 0 14px; border-radius: 16px; background: var(--c); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 var(--f); transition: transform .15s var(--lent), box-shadow .15s var(--lent); }
@@ -303,7 +322,7 @@ a.bouton[href]:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 
 .petites .reseau { display: flex; align-items: center; gap: 14px; padding: 14px 16px; } .petites .reseau b { margin: 0; font-size: 18px; } .petites i:not(.bientot) { width: 48px; height: 48px; border-radius: 15px; } .petites i img { width: 30px; height: 30px; }
 a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[href]:hover i:not(.bientot) { transform: rotate(-8deg) scale(1.08); }
 .reseau .bientot { position: absolute; right: 16px; top: 18px; } .petites .reseau .bientot { top: -9px; right: 12px; }
-@media (max-width: 860px) { .cartes { grid-template-columns: minmax(0, 1fr); } .cartes.petites { grid-template-columns: repeat(2, minmax(0, 1fr)); } .langues i { display: none; } .onglets a { padding: 8px; font-size: 15px; } .nav .large { gap: 8px; } }
+@media (max-width: 860px) { .cartes { grid-template-columns: minmax(0, 1fr); } .cartes.petites { grid-template-columns: repeat(2, minmax(0, 1fr)); } .langues i { display: none; } .onglets { gap: 8px; } .onglets a { padding: 0 12px; font-size: 15px; } .nav .large { gap: 8px; } }
 
 @media (max-width: 860px) {
   body { font-size: 17px; }
@@ -328,8 +347,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
   .petites .reseau { gap: 9px; padding: 11px 10px; } .petites .reseau b { font-size: 15.5px; } .petites .reseau i:not(.bientot) { width: 38px; height: 38px; border-radius: 12px; } .petites .reseau i img { width: 24px; height: 24px; }
   .fleches { display: none; }
   .marque img, .nav.pose .marque img { height: 44px; }
-  .nav .large, .nav.pose .large { height: 60px; gap: 6px; } .onglets { gap: 0; } .onglets a { padding: 8px 6px; font-size: 14px; } .langues button { padding: 6px 10px; }
-  .lecture { height: 42px; font-size: 14.5px; padding: 0 16px 0 14px; }
+  .nav .large, .nav.pose .large { height: 60px; gap: 6px; } .onglets { gap: 5px; } .onglets a { height: 36px; padding: 0 9px; border-radius: 11px; font-size: 14px; } .langues button { padding: 6px 8px; }
 }
 @media (max-width: 1000px) {
   .autocollant { left: auto; right: 8px; top: -21px; font-size: 12.5px; padding: 5px 11px; transform: rotate(2.5deg); }
@@ -393,7 +411,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
         <div class="cadre" id="cadre">
           <img id="affiche" src="media/hero.jpg" width="1232" height="706" alt="A giant green alien leans over a small open house; six tiny humans wave in front of it">
           <video id="film" hidden controls playsinline preload="none" poster="media/hero.jpg" data-src="media/trailer.mp4"></video>
-          <button class="lecture" id="lecture" type="button"><span class="en">Watch the trailer</span><span class="fr">Voir la bande-annonce</span></button>
+          <button class="lecture" id="lecture" type="button"><span class="jouer"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M6 5.5v33a3 3 0 0 0 4.6 2.5l26-16.5a3 3 0 0 0 0-5L10.6 3A3 3 0 0 0 6 5.5Z" fill="currentColor"/></svg></span><span class="pour-lecteur"><span class="en">Watch the trailer</span><span class="fr">Voir la bande-annonce</span></span></button>
         </div>
       </div>
 
@@ -694,16 +712,16 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
   function defile() { attend = false; var h = racine.scrollHeight - innerHeight; nav.classList.toggle("pose", scrollY > 8); fil.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }
   addEventListener("scroll", function () { if (!attend) { attend = true; requestAnimationFrame(defile); } }, { passive: true }); defile();
 
-  // the big picture leans towards the pointer; the button starts the trailer in place
+  // the big picture leans towards the pointer; a click anywhere on it starts the trailer in place
   var cadre = $("#cadre"), film = $("#film");
   if (!calme && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     cadre.parentNode.addEventListener("pointermove", function (e) { var r = cadre.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; if (film.hidden) cadre.style.transform = "rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg) scale(1.01)"; });
     cadre.parentNode.addEventListener("pointerleave", function () { cadre.style.transform = ""; });
   }
-  $("#lecture").addEventListener("click", function () { cadre.style.transform = ""; $("#affiche").hidden = true; this.hidden = true; film.hidden = false;
+  $("#lecture").addEventListener("click", function () { var b = this; if (b.classList.contains("charge")) return; b.classList.add("charge"); cadre.style.transform = "";
     // the whole file is loaded first (it is small): that way the bar can jump to any moment, whatever the host
-    var ou = film.getAttribute("data-src"); function joue(src) { film.src = src; var p = film.play(); if (p && p.catch) p.catch(function () {}); }
-    fetch(ou).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { joue(URL.createObjectURL(b)); }).catch(function () { joue(ou); });
+    var ou = film.getAttribute("data-src"); function joue(src) { $("#affiche").hidden = b.hidden = true; film.hidden = false; film.src = src; film.focus({ preventScroll: true }); var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+    fetch(ou).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (f) { joue(URL.createObjectURL(f)); }).catch(function () { joue(ou); });
   });
 
   // a row of tabs that swaps pictures or cards
@@ -780,7 +798,7 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
     [].forEach.call(piste.children, function (b, k) { b.setAttribute("aria-label", T[langue].vues[k]); });
   }
   $$(".langues button").forEach(function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
-  parle("en"); // the page always opens in English; French is one click away
+  parle(/[?&]l=fr/.test(location.search) ? "fr" : "en"); // the page always opens in English; only the way back from a French page keeps the French
 })();
 </script>
 </body>

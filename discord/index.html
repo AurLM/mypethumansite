@@ -14,8 +14,9 @@
 <script>if (LIENS.discord) location.replace(LIENS.discord);</script>
 </head>
 <body>
-<header class="haut"><a href="../"><img src="../media/logo.png" width="640" height="299" alt="My Pet Human"></a>
-  <div class="langues" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="fr">Français</button></div></header>
+<header class="haut"><a href="../" data-retour><img src="../media/logo.png" width="640" height="299" alt="My Pet Human"></a>
+  <a class="retour" href="../" data-retour><span aria-hidden="true">←</span><span class="en">Main page</span><span class="fr">Accueil</span></a>
+  <div class="langues" role="group" aria-label="Language"><button type="button" data-l="en" aria-label="English">En<i>glish</i></button><button type="button" data-l="fr" aria-label="Français">Fr<i>ançais</i></button></div></header>
 <main><div class="feuille">
   <img class="perso" src="../media/basile-debout.webp" width="293" height="560" alt="">
   <h1><span class="en">On your way to the Discord…</span><span class="fr">En route vers le Discord…</span></h1>
@@ -25,7 +26,7 @@
 </div></main>
 <script>
   var racine = document.documentElement, langue = "en";
-  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); if (window.redit) redit(); }
+  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); [].forEach.call(document.querySelectorAll("[data-retour]"), function (a) { a.href = "../" + (langue === "fr" ? "?l=fr" : ""); }); if (window.redit) redit(); }
   [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
   parle(/[?&]l=fr/.test(location.search) ? "fr" : "en");
 </script>
