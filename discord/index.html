@@ -30,7 +30,7 @@
 <footer class="bas">© 2026 LePetitHumain. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span> · <a href="../legal/" data-legal><span class="en">Legal</span><span class="fr">Mentions légales</span></a></footer>
 <script>
   var racine = document.documentElement, langue = "en";
-  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); [].forEach.call(document.querySelectorAll("[data-retour]"), function (a) { a.href = "../" + (langue === "fr" ? "?l=fr" : ""); }); [].forEach.call(document.querySelectorAll("[data-legal]"), function (a) { a.href = "../legal/" + (langue === "fr" ? "?l=fr" : ""); }); if (window.redit) redit(); }
+  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); [].forEach.call(document.querySelectorAll("[data-retour]"), function (a) { a.href = "../" + (langue === "fr" ? "fr/" : ""); }); [].forEach.call(document.querySelectorAll("[data-legal]"), function (a) { a.href = "../legal/" + (langue === "fr" ? "?l=fr" : ""); }); if (window.redit) redit(); }
   [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
   parle(/[?&]l=fr/.test(location.search) ? "fr" : "en");
 </script>

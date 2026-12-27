@@ -5,13 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Pet Human – a cozy life sim game for PC</title>
-<meta name="description" content="You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday. A slow, cosy pet sim for PC.">
+<meta name="description" content="You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday. A slow, cozy life sim for PC, coming soon to Steam.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://playmypethuman.com/">
+<link rel="alternate" hreflang="en" href="https://playmypethuman.com/">
+<link rel="alternate" hreflang="fr" href="https://playmypethuman.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://playmypethuman.com/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="My Pet Human">
 <meta property="og:url" content="https://playmypethuman.com/">
 <meta property="og:title" content="My Pet Human">
-<meta property="og:description" content="You abducted a human, now take care of it! A slow, cosy pet sim, coming soon to Steam.">
+<meta property="og:description" content="You abducted a human, now take care of it! A slow, cozy life sim, coming soon to Steam.">
 <meta property="og:image" content="https://playmypethuman.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="copyright" content="© 2026 LePetitHumain. All rights reserved.">
@@ -19,7 +24,7 @@
 <meta name="theme-color" content="#bfe6f7">
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/icone-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "My Pet Human", "alternateName": ["mypethuman", "Mon humain de compagnie"], "url": "https://playmypethuman.com/"}, {"@type": "VideoGame", "name": "My Pet Human", "alternateName": "Mon humain de compagnie", "url": "https://playmypethuman.com/", "image": "https://playmypethuman.com/media/share.jpg", "description": "You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday.", "genre": ["Life simulation", "Pet simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "playMode": "https://schema.org/SinglePlayer", "author": {"@type": "Organization", "name": "LePetitHumain"}, "copyrightHolder": {"@type": "Organization", "name": "LePetitHumain"}, "copyrightYear": 2026, "copyrightNotice": "© 2026 LePetitHumain. All rights reserved."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "My Pet Human", "alternateName": ["mypethuman", "Mon humain de compagnie"], "url": "https://playmypethuman.com/"}, {"@type": "VideoGame", "name": "My Pet Human", "alternateName": "Mon humain de compagnie", "url": "https://playmypethuman.com/", "image": "https://playmypethuman.com/media/share.jpg", "description": "You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday.", "genre": ["Life simulation", "Pet simulation", "Cozy game"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "playMode": "https://schema.org/SinglePlayer", "author": {"@id": "https://playmypethuman.com/#studio"}, "copyrightHolder": {"@id": "https://playmypethuman.com/#studio"}, "copyrightYear": 2026, "copyrightNotice": "© 2026 LePetitHumain. All rights reserved.", "@id": "https://playmypethuman.com/#game", "disambiguatingDescription": "Life simulation game for Windows PC, made by the solo developer LePetitHumain and coming to Steam.", "numberOfPlayers": {"@type": "QuantitativeValue", "value": 1}, "creativeWorkStatus": "In development", "inLanguage": ["en", "fr", "es", "pt-PT", "pt-BR", "it", "de", "nl", "sv", "pl", "ru", "uk", "tr", "id", "vi", "zh-Hans", "zh-Hant", "ja", "ko"], "screenshot": ["https://playmypethuman.com/media/shot-01.jpg", "https://playmypethuman.com/media/shot-02.jpg", "https://playmypethuman.com/media/shot-03.jpg", "https://playmypethuman.com/media/shot-04.jpg"], "trailer": {"@type": "VideoObject", "name": "My Pet Human – trailer", "description": "You abducted a human, now take care of it! The trailer of My Pet Human, a cozy life sim for PC.", "thumbnailUrl": "https://playmypethuman.com/media/hero.jpg", "contentUrl": "https://playmypethuman.com/media/trailer.mp4", "uploadDate": "2026-12-27T12:00:00+01:00"}, "sameAs": ["https://discord.gg/psPbnmuTbV"]}, {"@type": "Organization", "@id": "https://playmypethuman.com/#studio", "name": "LePetitHumain", "url": "https://playmypethuman.com/", "logo": "https://playmypethuman.com/media/icone-180.png"}]}</script>
 <script>document.documentElement.className = "js";</script>
 <style>
 /* Layout idea: the game's sky behind, big cream sheets on it, the game's own colours (plum, coral, teal, yellow) and its round friendly letters.
@@ -77,8 +82,8 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .marque img { height: 58px; width: auto; transition: height .3s var(--lent); filter: drop-shadow(0 3px 0 rgba(67, 32, 63, .18)); }
 .nav.pose .marque img { height: 46px; }
 .langues { display: flex; border: 2px solid var(--encre); border-radius: 999px; overflow: hidden; background: var(--feuille); font-size: 14px; font-weight: 700; }
-.langues button { padding: 6px 12px; transition: background .2s, color .2s; }
-.langues button[aria-pressed="true"] { background: var(--encre); color: var(--feuille); }
+.langues a { text-decoration: none; padding: 6px 12px; transition: background .2s, color .2s; }
+.langues a[aria-current] { background: var(--encre); color: var(--feuille); }
 .pilule { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 14px; background: var(--corail); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 0 var(--corail-fonce); transition: transform .15s var(--lent), box-shadow .15s var(--lent), background .2s; }
 .pilule:hover { background: #ea5567; transform: translateY(-2px); box-shadow: 0 6px 0 var(--corail-fonce); }
 .pilule:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--corail-fonce); }
@@ -350,7 +355,8 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
   .petites .reseau { gap: 9px; padding: 11px 10px; } .petites .reseau b { font-size: 15.5px; } .petites .reseau i:not(.bientot) { width: 38px; height: 38px; border-radius: 12px; } .petites .reseau i img { width: 24px; height: 24px; }
   .fleches { display: none; }
   .marque img, .nav.pose .marque img { height: 44px; }
-  .nav .large, .nav.pose .large { height: 60px; gap: 6px; } .onglets { gap: 5px; } .onglets a { height: 36px; padding: 0 9px; border-radius: 11px; font-size: 14px; } .langues button { padding: 6px 8px; }
+  .onglets a.plus { display: none; }
+  .nav .large, .nav.pose .large { height: 60px; gap: 6px; } .onglets { gap: 5px; } .onglets a { height: 36px; padding: 0 9px; border-radius: 11px; font-size: 14px; } .langues a { padding: 6px 8px; }
 }
 @media (max-width: 1000px) {
   .autocollant { left: auto; right: 8px; top: -21px; font-size: 12.5px; padding: 5px 11px; transform: rotate(2.5deg); }
@@ -377,11 +383,11 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
 <header class="nav" id="nav">
   <div class="large">
     <a class="marque" href="#haut"><img src="media/logo.png" width="640" height="299" alt="My Pet Human"></a>
-    <nav class="onglets" aria-label="Pages"><a href="#reseaux"><span class="en">Socials</span><span class="fr">Réseaux</span></a><a href="feedback/" data-langue><span class="en">Feedback</span><span class="fr">Vos avis</span></a></nav>
-    <div class="langues" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true" aria-label="English">En<i>glish</i></button>
-      <button type="button" data-l="fr" aria-pressed="false" aria-label="Français">Fr<i>ançais</i></button>
-    </div>
+    <nav class="onglets" aria-label="Pages"><a href="#reseaux"><span class="en">Socials</span><span class="fr">Réseaux</span></a><a class="plus" href="journal/">Journal</a><a href="feedback/" data-langue><span class="en">Feedback</span><span class="fr">Vos avis</span></a></nav>
+    <nav class="langues" aria-label="Language">
+      <a href="./" hreflang="en" lang="en" aria-current="page">En<i>glish</i></a>
+      <a href="fr/" hreflang="fr" lang="fr">Fr<i>ançais</i></a>
+    </nav>
     <a class="pilule" href="#prevenir"><span class="en">Get notified</span><span class="fr">Me prévenir</span></a>
   </div>
 </header>
@@ -670,7 +676,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
       <summary><span class="en">19 languages</span><span class="fr">19 langues</span></summary>
       <p style="padding-bottom:20px">English, Français, Español, Português, Português (Brasil), Italiano, Deutsch, Nederlands, Svenska, Polski, Русский, Українська, Türkçe, Bahasa Indonesia, Tiếng Việt, 简体中文, 繁體中文, 日本語, 한국어</p>
     </details>
-    <p class="bas">© 2026 LePetitHumain. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span> · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span> · <a class="lien" href="feedback/" data-langue><span class="en">Send me feedback</span><span class="fr">Donnez-moi votre avis</span></a> · <a class="lien" href="legal/" data-legal><span class="en">Legal</span><span class="fr">Mentions légales</span></a></p>
+    <p class="bas">© 2026 LePetitHumain. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span> · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span> · <a class="lien" href="about/"><span class="en">About the game</span><span class="fr">Questions sur le jeu</span></a> · <a class="lien" href="journal/">Journal</a> · <a class="lien" href="press/"><span class="en">Press kit</span><span class="fr">Presse</span></a> · <a class="lien" href="feedback/" data-langue><span class="en">Send me feedback</span><span class="fr">Donnez-moi votre avis</span></a> · <a class="lien" href="legal/" data-legal><span class="en">Legal</span><span class="fr">Mentions légales</span></a></p>
     <p><span class="en">Trailer music: “Subtle Motion” by VitMatNotes.</span><span class="fr">Musique de la bande-annonce : « Subtle Motion » de VitMatNotes.</span> <span class="en">Logos: Font Awesome Free (CC BY 4.0).</span><span class="fr">Logos : Font Awesome Free (CC BY 4.0).</span></p>
   </div>
 </footer>
@@ -698,7 +704,7 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
     fr: { envoye: "Merci ! Si vous recevez un mail de confirmation, cliquez sur son lien et vous êtes sur la liste.", vide: "Tapez une adresse mail valide.", ferme: "La liste ouvre très bientôt. Revenez dans quelques jours.",
       vues: ["Le premier jour", "Le plan de la maison", "À la maison", "De nouveaux amis", "Un humain méfiant et son chat", "La nuit dans la maison"] }
   };
-  var langue = "en";
+  var langue = "en", BASE = racine.lang === "fr" ? "../" : ""; if (!BASE && /[?&]l=fr/.test(location.search)) { location.replace("fr/" + location.hash); return; } // old French links
 
   // what comes in as you scroll, and the numbers that count up
   var vus = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
@@ -794,14 +800,11 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
   // English or French
   function parle(l) {
     langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue;
-    document.title = langue === "fr" ? "Mon humain de compagnie – un jeu de vie tout doux sur PC" : "My Pet Human – a cozy life sim game for PC";
-    $$(".langues button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); });
     $$("form.liste").forEach(function (f) { f.querySelector("input[type=email]").placeholder = langue === "fr" ? "nom@exemple.fr" : "name@example.com"; f.redit(); });
-    $$("[data-langue]").forEach(function (a) { a.href = "feedback/" + (langue === "fr" ? "?l=fr" : ""); }); $$("[data-legal]").forEach(function (a) { a.href = "legal/" + (langue === "fr" ? "?l=fr" : ""); });
+    $$("[data-langue]").forEach(function (a) { a.href = BASE + "feedback/" + (langue === "fr" ? "?l=fr" : ""); }); $$("[data-legal]").forEach(function (a) { a.href = BASE + "legal/" + (langue === "fr" ? "?l=fr" : ""); });
     [].forEach.call(piste.children, function (b, k) { b.setAttribute("aria-label", T[langue].vues[k]); });
   }
-  $$(".langues button").forEach(function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
-  parle(/[?&]l=fr/.test(location.search) ? "fr" : "en"); // the page always opens in English; only the way back from a French page keeps the French
+  parle(racine.lang); // the French page is fr/: it is made from this one
 })();
 </script>
 </body>

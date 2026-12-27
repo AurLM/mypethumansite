@@ -64,7 +64,7 @@
 (function () {
   var racine = document.documentElement, langue = "en";
   window.redit = function () { var q = langue === "fr" ? "?l=fr" : ""; document.title = langue === "fr" ? "Mentions légales – Mon humain de compagnie" : "Legal – My Pet Human"; [].forEach.call(document.querySelectorAll("[data-avis]"), function (a) { a.href = "../feedback/" + q; }); };
-  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); [].forEach.call(document.querySelectorAll("[data-retour]"), function (a) { a.href = "../" + (langue === "fr" ? "?l=fr" : ""); }); [].forEach.call(document.querySelectorAll("[data-legal]"), function (a) { a.href = "../legal/" + (langue === "fr" ? "?l=fr" : ""); }); if (window.redit) redit(); }
+  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); [].forEach.call(document.querySelectorAll("[data-retour]"), function (a) { a.href = "../" + (langue === "fr" ? "fr/" : ""); }); [].forEach.call(document.querySelectorAll("[data-legal]"), function (a) { a.href = "../legal/" + (langue === "fr" ? "?l=fr" : ""); }); if (window.redit) redit(); }
   [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
   parle(/[?&]l=fr/.test(location.search) ? "fr" : "en");
 })();
