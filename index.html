@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Pet Human – a cozy life sim game for PC</title>
-<meta name="description" content="You are a giant alien, and you just brought home a tiny human in a cardboard box. Feed them, build their house and earn their trust. A slow, cosy pet sim for PC.">
+<meta name="description" content="You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday. A slow, cosy pet sim for PC.">
 <link rel="canonical" href="https://playmypethuman.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Pet Human">
 <meta property="og:url" content="https://playmypethuman.com/">
 <meta property="og:title" content="My Pet Human">
-<meta property="og:description" content="You are the alien. They are the pet. A slow, cosy pet sim for PC. Coming soon.">
+<meta property="og:description" content="You abducted a human, now take care of it! A slow, cosy pet sim, coming soon to Steam.">
 <meta property="og:image" content="https://playmypethuman.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#bfe6f7">
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/icone-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "My Pet Human", "alternateName": ["mypethuman", "Mon humain de compagnie"], "url": "https://playmypethuman.com/"}, {"@type": "VideoGame", "name": "My Pet Human", "alternateName": "Mon humain de compagnie", "url": "https://playmypethuman.com/", "image": "https://playmypethuman.com/media/share.jpg", "description": "You are a giant alien, and you just brought home a tiny human in a cardboard box. Feed them, build their house and earn their trust.", "genre": ["Life simulation", "Pet simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "playMode": "https://schema.org/SinglePlayer", "author": {"@type": "Organization", "name": "LePetitHumain"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "My Pet Human", "alternateName": ["mypethuman", "Mon humain de compagnie"], "url": "https://playmypethuman.com/"}, {"@type": "VideoGame", "name": "My Pet Human", "alternateName": "Mon humain de compagnie", "url": "https://playmypethuman.com/", "image": "https://playmypethuman.com/media/share.jpg", "description": "You abducted a human, now take care of it! Feed them, build them a home and gain their trust, so that maybe they’ll forgive you someday.", "genre": ["Life simulation", "Pet simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "playMode": "https://schema.org/SinglePlayer", "author": {"@type": "Organization", "name": "LePetitHumain"}}]}</script>
 <script>document.documentElement.className = "js";</script>
 <style>
 /* Layout idea: the game's sky behind, big cream sheets on it, the game's own colours (plum, coral, teal, yellow) and its round friendly letters.
@@ -84,9 +84,6 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .ouverture { margin-top: 10px; text-align: center; }
 .ouverture > .large { padding-top: clamp(34px, 5vw, 64px); }
 .puce { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--jaune); border-radius: 8px; padding: 5px 12px; margin-bottom: 24px; transform: rotate(-1.5deg); }
-.puce.solo { background: #dff3ea; transform: rotate(1.2deg); margin-left: 6px; cursor: pointer; transition: transform .3s var(--rebond), background .2s; }
-.puce.solo:hover { transform: rotate(-1deg) scale(1.06); background: #c9ecdc; }
-.puce.solo b { font-size: 16px; line-height: 1; }
 .lien { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; color: var(--encre); }
 .duo.moi { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 .medaillon { display: grid; place-items: center; }
@@ -107,12 +104,34 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .route > div:first-child li::before { background: var(--corail); }
 @media (max-width: 760px) { .route { grid-template-columns: 1fr; } .duo.moi { grid-template-columns: 1fr; } .portrait { width: 170px; } }
 .signe { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--sarcelle); }
-.puce.solo i { background: var(--sarcelle); animation: none; }
 .puce i { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); animation: bat 2.4s ease-in-out infinite; }
 @keyframes bat { 50% { transform: scale(.55); } }
 .ouverture .chapo { margin: 24px auto 0; }
 .ouverture h1 span { display: block; }
-.ouverture h1 .deux { color: var(--corail); }
+.accroche { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 17vw, 200px); gap: clamp(6px, 1.5vw, 20px); align-items: center; }
+.accroche h1 img { width: 100%; height: auto; }
+.accroche .fr img { max-width: 640px; margin: 0 auto; }
+/* the flying saucer and its catch */
+.rapt { position: relative; align-self: stretch; min-height: 230px; animation: plane 5s ease-in-out infinite; }
+.rapt svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; overflow: visible; }
+.rayon { position: absolute; left: 0; right: 0; top: 30%; bottom: -34px; background: linear-gradient(rgba(255, 203, 77, .85), rgba(255, 222, 130, .2)); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); }
+.rapt img { position: absolute; left: 50%; top: 44%; width: auto; height: 56%; transform-origin: 50% 50%; animation: flotte 5s ease-in-out infinite; }
+.feux circle { fill: #ffcb4d; animation: feu 1.5s steps(1) infinite; } .feux circle:nth-child(even) { animation-delay: -.75s; }
+@keyframes plane { 50% { transform: translateY(-9px) rotate(1.5deg); } }
+@keyframes flotte { 0%, 100% { transform: translate(-50%, 0) rotate(-9deg); } 50% { transform: translate(-50%, -12px) rotate(11deg); } }
+@keyframes feu { 50% { fill: #fff6d8; } }
+.autocollant { position: absolute; z-index: 2; left: clamp(10px, 3vw, 34px); top: -17px; margin: 0; font-size: 15px; padding: 7px 15px; transform: rotate(-3deg); box-shadow: 0 4px 0 #d99e1c; }
+.ouverture .histoire { max-width: 32em; margin-top: clamp(30px, 4.5vw, 50px); color: var(--encre); font-size: clamp(19px, 1.9vw, 24px); line-height: 1.5; }
+/* the box */
+.colis { position: relative; max-width: 660px; margin: clamp(150px, 17vw, 186px) auto 0; }
+.cache { position: absolute; top: -132px; height: 280px; width: auto; transition: transform .5s var(--rebond); }
+.cache.gauche { left: 9%; transform: rotate(-5deg); } .cache.droite { right: 8%; transform: translateY(26px) rotate(5deg); }
+.colis:hover .gauche, .colis:focus-within .gauche { transform: translateY(-16px) rotate(-8deg); } .colis:hover .droite, .colis:focus-within .droite { transform: rotate(8deg); }
+.carton { position: relative; background: linear-gradient(#c98f58 0 26px, #dcaa70 26px); border-radius: 8px 8px 16px 16px; padding: 56px clamp(18px, 5vw, 54px) 30px; box-shadow: 0 20px 34px -18px rgba(67, 32, 63, .55), inset 0 -8px 0 #c99559; }
+.carton::before { content: ""; position: absolute; left: 50%; top: 0; width: 74px; height: 46px; margin-left: -37px; background: #f0d3a0; border-radius: 0 0 4px 4px; }
+.invite { font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.carton .liste { margin-top: 18px; } .carton .mention { color: #5b3228; padding: 0 44px; text-wrap: balance; }
+.fleches-carton { position: absolute; right: 20px; bottom: 22px; width: 42px; }
 
 .liste { margin: 32px auto 0; max-width: 500px; }
 .champ { display: flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--encre); border-radius: 18px; padding: 6px 6px 10px; transition: box-shadow .2s; }
@@ -124,7 +143,7 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .etat:empty { display: none; }
 .mention { font-size: 14px; color: var(--doux); margin-top: 14px; }
 
-.cadre-zone { perspective: 1400px; margin-top: clamp(34px, 5vw, 60px); }
+.cadre-zone { position: relative; perspective: 1400px; margin-top: clamp(34px, 5vw, 60px); }
 .cadre { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(16px, 2.4vw, 28px); border: clamp(5px, .8vw, 9px) solid #fff; overflow: hidden; background: var(--voile); box-shadow: 0 30px 60px -30px rgba(67, 32, 63, .5); transition: transform .5s var(--lent); will-change: transform; }
 .cadre img, .cadre video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cadre [hidden] { display: none; }
@@ -290,6 +309,17 @@ footer .bas { margin-top: 22px; }
   .nav .large, .nav.pose .large { height: 60px; }
   .lecture { height: 42px; font-size: 14.5px; padding: 0 16px 0 14px; }
 }
+@media (max-width: 1000px) {
+  .autocollant { left: auto; right: 8px; top: -21px; font-size: 12.5px; padding: 5px 11px; transform: rotate(2.5deg); }
+}
+@media (max-width: 700px) {
+  .accroche { grid-template-columns: minmax(0, 1fr); }
+  .accroche h1 { order: 1; } .accroche h1 img { max-width: 420px; margin: 0 auto; }
+  .rapt { width: 150px; min-height: 190px; margin: -14px auto 0; } .rayon { bottom: -8px; }
+  .cache { height: 230px; top: -108px; } .colis { margin-top: 140px; }
+  .cache.gauche { left: 3%; } .cache.droite { right: 2%; }
+  .fleches-carton { display: none; } .carton .mention { padding: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -316,31 +346,55 @@ footer .bas { margin-top: 22px; }
 
   <section class="ouverture">
     <div class="large">
-      <p class="puce r"><i></i><span class="en">Coming soon · Windows PC</span><span class="fr">Bientôt · PC Windows</span></p>
-      <a class="puce solo r" href="#createur" style="--d:.03s"><i></i><span class="en">Made by a solo indie game dev</span><span class="fr">Créé par un développeur indépendant, en solo</span><b aria-hidden="true">&rsaquo;</b></a>
-      <h1 class="r" style="--d:.05s">
-        <span class="en">You are the alien.</span><span class="en deux">They are the pet.</span>
-        <span class="fr">Vous êtes l’alien.</span><span class="fr deux">L’animal de compagnie, c’est lui.</span>
-      </h1>
-      <p class="chapo r en" style="--d:.12s">You’ve just brought home a tiny human in a cardboard box, and they are terrified of you. It’s up to you to feed them, build them a home and slowly earn their trust.</p>
-      <p class="chapo r fr" style="--d:.12s">Vous venez de ramener un tout petit humain dans une boîte en carton, et il a très peur de vous. À vous de le nourrir, de lui construire une maison et de gagner sa confiance petit à petit.</p>
-
-      <form class="liste r" style="--d:.18s" method="post" target="_blank" novalidate>
-        <div class="champ">
-          <input type="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email">
-          <input class="piege" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="pilule" type="submit"><span class="en">Notify me</span><span class="fr">Prévenez-moi</span></button>
+      <!-- The catchphrase is drawn in the logo's letters (shots/humain-discord/site_title.py). To change its words, the pictures must be drawn again. -->
+      <div class="accroche">
+        <h1 class="r">
+          <span class="en"><picture><source media="(max-width: 700px)" srcset="media/titre-en-m.webp" width="760" height="384"><img src="media/titre-en-w.webp" width="1640" height="260" alt="You abducted a human, now take care of it!"></picture></span>
+          <span class="fr"><picture><source media="(max-width: 700px)" srcset="media/titre-fr-m.webp" width="760" height="324"><img src="media/titre-fr-w.webp" width="1640" height="425" loading="lazy" alt="Vous avez enlevé un humain, maintenant occupez-vous-en !"></picture></span>
+        </h1>
+        <div class="rapt" aria-hidden="true">
+          <i class="rayon"></i>
+          <img src="media/zoe-debout.webp" width="214" height="420" alt="">
+          <svg viewBox="0 0 220 110">
+            <path d="M110 22V8" stroke="#43203f" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="8" r="7" fill="#e2485b" stroke="#43203f" stroke-width="4"/>
+            <path d="M62 58C62 32 84 20 110 20s48 12 48 38z" fill="#a9e2ee" stroke="#43203f" stroke-width="5"/><path d="M78 47c4-9 12-14 21-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="110" cy="72" rx="104" ry="26" fill="#b7a3e3" stroke="#43203f" stroke-width="5"/><path d="M12 78c14 12 52 18 98 18s84-6 98-18" fill="none" stroke="#8d76c9" stroke-width="6" stroke-linecap="round"/>
+            <path d="M58 58c10 8 94 8 104 0" fill="none" stroke="#43203f" stroke-width="5" stroke-linecap="round"/>
+            <g class="feux" stroke="#43203f" stroke-width="3"><circle cx="40" cy="73" r="7"/><circle cx="75" cy="80" r="7"/><circle cx="110" cy="82" r="7"/><circle cx="145" cy="80" r="7"/><circle cx="180" cy="73" r="7"/></g>
+          </svg>
         </div>
-        <p class="etat" role="status"></p>
-        <p class="mention en">One email when the Steam page opens, then one for each big update.</p>
-        <p class="mention fr">Un mail à l’ouverture de la page Steam, puis un à chaque grosse mise à jour.</p>
-      </form>
+      </div>
 
-      <div class="cadre-zone r" style="--d:.24s">
+      <div class="cadre-zone r" style="--d:.1s">
+        <p class="puce autocollant"><i></i><span class="en">Coming soon - Steam</span><span class="fr">Bientôt - Steam</span></p>
         <div class="cadre" id="cadre">
           <img id="affiche" src="media/hero.jpg" width="1232" height="706" alt="A giant green alien leans over a small open house; six tiny humans wave in front of it">
           <video id="film" hidden controls playsinline preload="none" poster="media/hero.jpg" data-src="media/trailer.mp4"></video>
           <button class="lecture" id="lecture" type="button"><span class="en">Watch the trailer</span><span class="fr">Voir la bande-annonce</span></button>
+        </div>
+      </div>
+
+      <p class="chapo histoire r en">You got too curious and decided to abduct a human, now take care of it. In this game you’ll have to feed a human, gain its trust and build him a home so that maybe he’ll forgive you someday.</p>
+      <p class="chapo histoire r fr">Vous avez été trop curieux et vous avez décidé d’enlever un humain, maintenant occupez-vous-en. Dans ce jeu, vous devrez nourrir un humain, gagner sa confiance et lui construire une maison, pour que peut-être, un jour, il vous pardonne.</p>
+
+      <!-- the mailing list is a cardboard box, like the one the humans arrive in -->
+      <div class="colis r">
+        <img class="cache gauche" src="media/hugo-debout.webp" width="241" height="560" alt="">
+        <img class="cache droite" src="media/basile-debout.webp" width="293" height="560" alt="">
+        <div class="carton">
+          <p class="invite en">If you’d like to get notified when this game’s Steam page comes up, join the mailing list!</p>
+          <p class="invite fr">Si vous voulez être prévenu quand la page Steam du jeu ouvrira, rejoignez la liste de diffusion !</p>
+          <form class="liste" method="post" target="_blank" novalidate>
+            <div class="champ">
+              <input type="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email">
+              <input class="piege" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="pilule" type="submit"><span class="en">Notify me</span><span class="fr">Prévenez-moi</span></button>
+            </div>
+            <p class="etat" role="status"></p>
+            <p class="mention en">One email when the Steam page opens, then one for each big update.</p>
+            <p class="mention fr">Un mail à l’ouverture de la page Steam, puis un à chaque grosse mise à jour.</p>
+          </form>
+          <svg class="fleches-carton" viewBox="0 0 60 44" aria-hidden="true"><path d="M16 36V8M8 17l8-9 8 9M44 36V8M36 17l8-9 8 9M4 42h52" fill="none" stroke="#8a5a34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
       </div>
 
