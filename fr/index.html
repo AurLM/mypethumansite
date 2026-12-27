@@ -149,7 +149,7 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .champ input::placeholder { color: #b5a3b2; }
 .piege { position: absolute; left: -5000px; }
 .etat { margin-top: 14px; font-size: 15px; font-weight: 700; }
-.etat:empty { display: none; }
+.etat:empty { display: none; } .etat .lien { color: inherit; }
 .mention { font-size: 14px; color: var(--doux); margin-top: 14px; }
 
 .cadre-zone { position: relative; perspective: 1400px; margin-top: clamp(34px, 5vw, 60px); }
@@ -639,7 +639,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
         </div>
         <p class="etat" role="status"></p>
         
-        <p class="mention fr">Votre adresse sert uniquement à ces mails. Chacun contient un lien pour vous désinscrire.</p>
+        <p class="mention fr">Votre adresse sert <a href="../legal/?l=fr" data-legal>uniquement à ces mails</a>. Chacun contient un lien pour vous désinscrire.</p>
       </form>
     </div>
   </section>
@@ -691,18 +691,17 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
 
 <script src="../liens.js"></script>
 <script>
-// Mailing list. The emailing service keeps the addresses, sends one email to everybody in one click and shows the numbers (sign-ups, opens, clicks).
-// adresse: the address the service gives for its sign-up form (in its "HTML" embed code, the action="https://..." of the <form>). While it is empty, the forms answer "opens very soon".
-// champ: the name of the email field in that same code (Brevo: "EMAIL"; others: "email" or "fields[email]"). plus: the other fields that code sends along.
-var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", locale: "en" } };
+// Mailing list, kept by Kit (kit.com): one form per language, so each person gets emails in their own language.
+// en, fr: the action="https://..." of each form in Kit's "HTML" embed code. champ: the name of its email field. If an address is empty, the box answers "opens very soon".
+var LISTE = { en: "https://app.kit.com/forms/10390908/subscriptions", fr: "https://app.kit.com/forms/10391183/subscriptions", champ: "email_address" };
 
 (function () {
   var racine = document.documentElement, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var T = {
-    en: { envoye: "Thank you! If you get an email asking you to confirm, click its link and you are on the list.", vide: "Please type a valid email address.", ferme: "The list opens very soon. Come back in a few days.",
+    en: { envoye: "Almost done! I just sent you an email: click the button in it and you’re on the list.", robot: "One last step: show that you’re not a robot.", erreur: "It didn’t work this time. Please try again in a minute.", vide: "Please type a valid email address.", ferme: "The list opens very soon. Come back in a few days.",
       vues: ["The first day", "The plan of the house", "At home", "New friends", "A wary human and his cat", "Night in the house"] },
-    fr: { envoye: "Merci ! Si vous recevez un mail de confirmation, cliquez sur son lien et vous êtes sur la liste.", vide: "Tapez une adresse mail valide.", ferme: "La liste ouvre très bientôt. Revenez dans quelques jours.",
+    fr: { envoye: "C’est presque fini ! Je viens de vous envoyer un mail : cliquez sur son bouton et vous êtes sur la liste.", robot: "Dernière étape : montrez que vous n’êtes pas un robot.", erreur: "Ça n’a pas marché cette fois. Réessayez dans une minute.", vide: "Tapez une adresse mail valide.", ferme: "La liste ouvre très bientôt. Revenez dans quelques jours.",
       vues: ["Le premier jour", "Le plan de la maison", "À la maison", "De nouveaux amis", "Un humain méfiant et son chat", "La nuit dans la maison"] }
   };
   var langue = "en", BASE = racine.lang === "fr" ? "../" : ""; if (!BASE && /[?&]l=fr/.test(location.search)) { location.replace("fr/" + location.hash); return; } // old French links
@@ -775,20 +774,30 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
   loupe.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") ouvre(vue - 1); if (e.key === "ArrowRight") ouvre(vue + 1); });
 
   // the sign-up forms (the one at the top and the one at the bottom)
-  var ouverte = !!LISTE.adresse, etats = [];
+  var etats = [];
   $$("form.liste").forEach(function (form, k) {
     var mail = form.querySelector("input[type=email]"), piege = form.querySelector(".piege"), ligne = form.querySelector(".etat"); etats[k] = "";
-    function etat(cle) { etats[k] = cle; ligne.textContent = cle ? T[langue][cle] : ""; } form.redit = function () { etat(etats[k]); };
-    if (ouverte) { form.action = LISTE.adresse; mail.name = LISTE.champ; }
+    var page = "", encours = false;
+    function etat(cle) {
+      etats[k] = cle; ligne.textContent = cle && cle !== "robot" ? T[langue][cle] : "";
+      if (cle === "robot") { var a = document.createElement("a"); a.className = "lien"; a.href = page; a.target = "_blank"; a.rel = "noopener"; a.textContent = T[langue].robot; ligne.appendChild(a); }
+    }
+    form.redit = function () { etat(etats[k]); };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (piege.value) return; // filled only by robots
+      if (piege.value || encours) return; // the trap is filled only by robots
       if (!mail.value || !mail.checkValidity()) { etat("vide"); mail.focus(); return; }
-      if (!ouverte) { etat("ferme"); return; }
-      var corps = new URLSearchParams(); corps.set(LISTE.champ, mail.value); for (var c in LISTE.plus || {}) corps.set(c, c === "locale" ? langue : LISTE.plus[c]);
-      fetch(LISTE.adresse, { method: "POST", mode: "no-cors", body: corps })
-        .then(function () { etat("envoye"); mail.value = ""; })
-        .catch(function () { form.submit(); }); // if the browser blocks it, open the service's own page instead
+      if (!LISTE[langue]) { etat("ferme"); return; }
+      var corps = new URLSearchParams(); corps.set(LISTE.champ, mail.value); encours = true; etat("");
+      fetch(LISTE[langue], { method: "POST", credentials: "omit", headers: { Accept: "application/json" }, body: corps })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (r) {
+          encours = false;
+          if (r.status === "success") { etat("envoye"); mail.value = ""; return; }
+          if (r.status === "quarantined" && /^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(r.url)) { page = r.url; etat("robot"); return; }
+          etat(r.errors && (r.errors.fields || []).indexOf(LISTE.champ) >= 0 ? "vide" : "erreur");
+        })
+        .catch(function () { encours = false; etat("erreur"); });
     });
   });
 
