@@ -1,0 +1,19 @@
+:root { --feuille: #fff8ea; --encre: #43203f; --doux: #6d4b69; --corail: #e2485b; --corail-fonce: #b92840; --jaune: #ffcb4d; --rebond: cubic-bezier(.3, 1.6, .5, 1); color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #bfe6f7 url(media/fond.jpg) center top / cover no-repeat fixed; color: var(--encre); font: 18px/1.6 "Trebuchet MS", "Lucida Grande", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+html[data-l="fr"] .en, html:not([data-l="fr"]) .fr { display: none !important; }
+img { display: block; max-width: 100%; height: auto; } h1, p { margin: 0; } a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #17857d; outline-offset: 3px; border-radius: 10px; }
+.haut { display: flex; align-items: center; gap: 14px; max-width: 860px; margin: 0 auto; padding: 12px 16px; }
+.haut a { margin-right: auto; } .haut img { height: 58px; width: auto; }
+.langues { display: flex; border: 2px solid var(--encre); border-radius: 999px; overflow: hidden; background: var(--feuille); }
+.langues button { border: 0; background: none; padding: 6px 12px; font-size: 14px; font-weight: 700; } .langues button[aria-pressed="true"] { background: var(--encre); color: var(--feuille); }
+main { max-width: 860px; margin: 6px auto 50px; padding: 0 16px; }
+.feuille { position: relative; background: var(--feuille); border-radius: 32px; padding: clamp(28px, 5vw, 56px) clamp(20px, 6vw, 64px); box-shadow: 0 14px 40px rgba(67, 32, 63, .16); text-align: center; }
+.feuille h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; } .feuille h1 img { margin: 0 auto; }
+.texte { max-width: 33em; margin: 16px auto 0; color: var(--doux); text-wrap: pretty; }
+.pilule { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 24px; border: 0; border-radius: 16px; background: var(--corail); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 var(--corail-fonce); transition: transform .15s, box-shadow .15s; }
+.pilule:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--corail-fonce); } .pilule:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--corail-fonce); }
+.pilule.calme { background: #fff; color: var(--encre); box-shadow: 0 4px 0 #ead9bf; }
+.boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+.perso { height: 240px; width: auto; margin: 0 auto 14px; }

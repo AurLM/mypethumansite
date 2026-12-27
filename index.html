@@ -284,6 +284,27 @@ footer details[open] summary::after { transform: rotate(45deg); }
 .config h3 { font-size: 15px; color: var(--encre); }
 footer .bas { margin-top: 22px; }
 
+/* Socials and Feedback in the top bar, the three buttons of the opening, the cards */
+.onglets { display: flex; gap: 6px; }
+.onglets a { padding: 8px 12px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background .2s; }
+.onglets a:hover { background: var(--jaune); }
+.langues i { font-style: normal; }
+.coup { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.bouton { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px 0 14px; border-radius: 16px; background: var(--c); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 var(--f); transition: transform .15s var(--lent), box-shadow .15s var(--lent); }
+.bouton img { width: 30px; height: 30px; }
+a.bouton[href]:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 6px 0 var(--f); } a.bouton[href]:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--f); }
+.bientot { font-style: normal; font-size: 12.5px; font-weight: 700; background: var(--jaune); color: var(--encre); border-radius: 7px; padding: 2px 8px; }
+.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.8vw, 22px); margin-top: clamp(26px, 4vw, 44px); }
+.cartes.petites { grid-template-columns: repeat(4, 1fr); margin-top: clamp(12px, 1.8vw, 22px); }
+.reseau { position: relative; display: block; border-radius: 22px; padding: 22px 24px 24px; background: var(--f); color: var(--doux); font-size: 16.5px; line-height: 1.5; text-decoration: none; transition: transform .4s var(--rebond); }
+.reseau i:not(.bientot) { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: var(--c); transition: transform .4s var(--rebond); }
+.reseau i img { width: 36px; height: 36px; }
+.reseau b { display: block; margin: 14px 0 4px; font-size: 21px; color: var(--encre); }
+.petites .reseau { display: flex; align-items: center; gap: 14px; padding: 14px 16px; } .petites .reseau b { margin: 0; font-size: 18px; } .petites i:not(.bientot) { width: 48px; height: 48px; border-radius: 15px; } .petites i img { width: 30px; height: 30px; }
+a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[href]:hover i:not(.bientot) { transform: rotate(-8deg) scale(1.08); }
+.reseau .bientot { position: absolute; right: 16px; top: 18px; } .petites .reseau .bientot { top: -9px; right: 12px; }
+@media (max-width: 860px) { .cartes { grid-template-columns: minmax(0, 1fr); } .cartes.petites { grid-template-columns: repeat(2, minmax(0, 1fr)); } .langues i { display: none; } .onglets a { padding: 8px; font-size: 15px; } .nav .large { gap: 8px; } }
+
 @media (max-width: 860px) {
   body { font-size: 17px; }
   .duo, .duo.inverse { grid-template-columns: minmax(0, 1fr); }
@@ -304,9 +325,10 @@ footer .bas { margin-top: 22px; }
   #images { margin-left: 10px; margin-right: 10px; }
   .paire { grid-template-columns: 1fr; }
   .champ .pilule { padding: 0 14px; }
+  .petites .reseau { gap: 9px; padding: 11px 10px; } .petites .reseau b { font-size: 15.5px; } .petites .reseau i:not(.bientot) { width: 38px; height: 38px; border-radius: 12px; } .petites .reseau i img { width: 24px; height: 24px; }
   .fleches { display: none; }
   .marque img, .nav.pose .marque img { height: 44px; }
-  .nav .large, .nav.pose .large { height: 60px; }
+  .nav .large, .nav.pose .large { height: 60px; gap: 6px; } .onglets { gap: 0; } .onglets a { padding: 8px 6px; font-size: 14px; } .langues button { padding: 6px 10px; }
   .lecture { height: 42px; font-size: 14.5px; padding: 0 16px 0 14px; }
 }
 @media (max-width: 1000px) {
@@ -334,9 +356,10 @@ footer .bas { margin-top: 22px; }
 <header class="nav" id="nav">
   <div class="large">
     <a class="marque" href="#haut"><img src="media/logo.png" width="640" height="299" alt="My Pet Human"></a>
+    <nav class="onglets" aria-label="Pages"><a href="#reseaux"><span class="en">Socials</span><span class="fr">Réseaux</span></a><a href="feedback/" data-langue><span class="en">Feedback</span><span class="fr">Vos avis</span></a></nav>
     <div class="langues" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">English</button>
-      <button type="button" data-l="fr" aria-pressed="false">Français</button>
+      <button type="button" data-l="en" aria-pressed="true" aria-label="English">En<i>glish</i></button>
+      <button type="button" data-l="fr" aria-pressed="false" aria-label="Français">Fr<i>ançais</i></button>
     </div>
     <a class="pilule" href="#prevenir"><span class="en">Get notified</span><span class="fr">Me prévenir</span></a>
   </div>
@@ -376,6 +399,12 @@ footer .bas { margin-top: 22px; }
 
       <p class="chapo histoire r en">You got too curious and decided to abduct a human, now take care of it. In this game you’ll have to feed a human, gain its trust and build him a home so that maybe he’ll forgive you someday.</p>
       <p class="chapo histoire r fr">Vous avez été trop curieux et vous avez décidé d’enlever un humain, maintenant occupez-vous-en. Dans ce jeu, vous devrez nourrir un humain, gagner sa confiance et lui construire une maison, pour que peut-être, un jour, il vous pardonne.</p>
+
+      <div class="coup r">
+        <a class="bouton" data-lien="discord" style="--c:#7a5cc2;--f:#58409a"><img src="media/social/discord.webp" width="96" height="96" alt="">Discord</a>
+        <a class="bouton" data-lien="kofi" style="--c:#e2485b;--f:#b92840"><img src="media/social/kofi.webp" width="96" height="96" alt="">Ko-fi</a>
+        <a class="bouton" data-lien="patreon" style="--c:#d9691e;--f:#a94c0e"><img src="media/social/patreon.webp" width="96" height="96" alt="">Patreon</a>
+      </div>
 
       <!-- the mailing list is a cardboard box, like the one the humans arrive in -->
       <div class="colis r">
@@ -546,6 +575,28 @@ footer .bas { margin-top: 22px; }
     </div>
   </section>
 
+  <!-- the addresses live in liens.js -->
+  <section id="reseaux">
+    <div class="large">
+      <h2 class="r"><span class="en">Come and say hi.</span><span class="fr">Venez dire bonjour.</span></h2>
+      <p class="chapo r en">Here is everywhere you can find the game, and me.</p>
+      <p class="chapo r fr">Voici tous les endroits où trouver le jeu, et moi avec.</p>
+      <div class="cartes r">
+        <a class="reseau" data-lien="discord" style="--c:#7a5cc2;--f:#e9e2fa"><i><img src="media/social/discord.webp" width="96" height="96" loading="lazy" alt=""></i><b>Discord</b><span class="en">Come and chat, show me your humans and tell me what you’d love to see in the game.</span><span class="fr">Venez discuter, montrez-moi vos humains et dites-moi ce que vous aimeriez voir dans le jeu.</span></a>
+        <a class="reseau" data-lien="kofi" style="--c:#e2485b;--f:#ffe3e6"><i><img src="media/social/kofi.webp" width="96" height="96" loading="lazy" alt=""></i><b>Ko-fi</b><span class="en">Buy me a coffee. I drink it, then I go back to work on the game.</span><span class="fr">Offrez-moi un café. Je le bois, puis je retourne travailler sur le jeu.</span></a>
+        <a class="reseau" data-lien="patreon" style="--c:#d9691e;--f:#ffe9d6"><i><img src="media/social/patreon.webp" width="96" height="96" loading="lazy" alt=""></i><b>Patreon</b><span class="en">Support the game month after month while I’m making it.</span><span class="fr">Soutenez le jeu mois après mois pendant que je le fabrique.</span></a>
+      </div>
+      <div class="cartes petites r">
+        <a class="reseau" data-lien="tiktok" style="--c:#43203f;--f:#fff"><i><img src="media/social/tiktok.webp" width="96" height="96" loading="lazy" alt=""></i><b>TikTok</b></a>
+        <a class="reseau" data-lien="instagram" style="--c:#c2417f;--f:#fff"><i><img src="media/social/instagram.webp" width="96" height="96" loading="lazy" alt=""></i><b>Instagram</b></a>
+        <a class="reseau" data-lien="youtube" style="--c:#cf3a3a;--f:#fff"><i><img src="media/social/youtube.webp" width="96" height="96" loading="lazy" alt=""></i><b>YouTube</b></a>
+        <a class="reseau" data-lien="steam" style="--c:#2b6fae;--f:#fff"><i><img src="media/social/steam.webp" width="96" height="96" loading="lazy" alt=""></i><b>Steam</b></a>
+      </div>
+      <p class="chapo r en">Got an idea, or something that bothers you in the game? <a class="lien" href="feedback/">Send me your feedback.</a></p>
+      <p class="chapo r fr">Une idée, ou quelque chose qui vous embête dans le jeu ? <a class="lien" href="feedback/?l=fr">Donnez-moi votre avis.</a></p>
+    </div>
+  </section>
+
   <section class="fin" id="prevenir">
     <div class="large">
       <p class="puce r"><i></i><span class="en">Coming soon</span><span class="fr">Bientôt disponible</span></p>
@@ -598,8 +649,8 @@ footer .bas { margin-top: 22px; }
       <summary><span class="en">19 languages</span><span class="fr">19 langues</span></summary>
       <p style="padding-bottom:20px">English, Français, Español, Português, Português (Brasil), Italiano, Deutsch, Nederlands, Svenska, Polski, Русский, Українська, Türkçe, Bahasa Indonesia, Tiếng Việt, 简体中文, 繁體中文, 日本語, 한국어</p>
     </details>
-    <p class="bas">© 2026 LePetitHumain · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span></p>
-    <p><span class="en">Trailer music: “Subtle Motion” by VitMatNotes.</span><span class="fr">Musique de la bande-annonce : « Subtle Motion » de VitMatNotes.</span></p>
+    <p class="bas">© 2026 LePetitHumain · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span> · <a class="lien" href="feedback/" data-langue><span class="en">Send me feedback</span><span class="fr">Donnez-moi votre avis</span></a></p>
+    <p><span class="en">Trailer music: “Subtle Motion” by VitMatNotes.</span><span class="fr">Musique de la bande-annonce : « Subtle Motion » de VitMatNotes.</span> <span class="en">Logos: Font Awesome Free (CC BY 4.0).</span><span class="fr">Logos : Font Awesome Free (CC BY 4.0).</span></p>
   </div>
 </footer>
 
@@ -610,6 +661,7 @@ footer .bas { margin-top: 22px; }
   </div>
 </dialog>
 
+<script src="liens.js"></script>
 <script>
 // Mailing list. The emailing service keeps the addresses, sends one email to everybody in one click and shows the numbers (sign-ups, opens, clicks).
 // adresse: the address the service gives for its sign-up form (in its "HTML" embed code, the action="https://..." of the <form>). While it is empty, the forms answer "opens very soon".
@@ -712,12 +764,19 @@ var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", loca
     });
   });
 
+  // the addresses of liens.js; "Soon" while there is none
+  $$("[data-lien]").forEach(function (a) {
+    var u = LIENS[a.getAttribute("data-lien")]; if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; return; }
+    a.insertAdjacentHTML("beforeend", '<i class="bientot"><span class="en">Soon</span><span class="fr">Bientôt</span></i>');
+  });
+
   // English or French
   function parle(l) {
     langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue;
     document.title = langue === "fr" ? "Mon humain de compagnie – un jeu de vie tout doux sur PC" : "My Pet Human – a cozy life sim game for PC";
     $$(".langues button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); });
     $$("form.liste").forEach(function (f) { f.querySelector("input[type=email]").placeholder = langue === "fr" ? "nom@exemple.fr" : "name@example.com"; f.redit(); });
+    $$("[data-langue]").forEach(function (a) { a.href = "feedback/" + (langue === "fr" ? "?l=fr" : ""); });
     [].forEach.call(piste.children, function (b, k) { b.setAttribute("aria-label", T[langue].vues[k]); });
   }
   $$(".langues button").forEach(function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });

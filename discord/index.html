@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord – My Pet Human</title>
+<meta name="description" content="Discord of the game My Pet Human.">
+<meta name="robots" content="noindex">
+<noscript><meta http-equiv="refresh" content="0; url=https://discord.gg/psPbnmuTbV"></noscript>
+<meta name="theme-color" content="#bfe6f7">
+<link rel="icon" type="image/png" href="../media/favicon.png">
+<link rel="stylesheet" href="../pages.css">
+<script src="../liens.js"></script>
+<script>if (LIENS.discord) location.replace(LIENS.discord);</script>
+</head>
+<body>
+<header class="haut"><a href="../"><img src="../media/logo.png" width="640" height="299" alt="My Pet Human"></a>
+  <div class="langues" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="fr">Français</button></div></header>
+<main><div class="feuille">
+  <img class="perso" src="../media/basile-debout.webp" width="293" height="560" alt="">
+  <h1><span class="en">On your way to the Discord…</span><span class="fr">En route vers le Discord…</span></h1>
+  <p class="texte en">If nothing happens, use the button.</p>
+  <p class="texte fr">S’il ne se passe rien, utilisez le bouton.</p>
+  <div class="boutons"><a class="pilule" id="va" href="https://discord.gg/psPbnmuTbV"><span class="en">Open Discord</span><span class="fr">Ouvrir Discord</span></a><a class="pilule calme" href="../"><span class="en">Back to the game</span><span class="fr">Retour au jeu</span></a></div>
+</div></main>
+<script>
+  var racine = document.documentElement, langue = "en";
+  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); if (window.redit) redit(); }
+  [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
+  parle(/[?&]l=fr/.test(location.search) ? "fr" : "en");
+</script>
+</body>
+</html>

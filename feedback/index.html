@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback – My Pet Human</title>
+<meta name="description" content="Write to the creator of My Pet Human: ideas, bugs, or something you loved. Your feedback helps to make the game better.">
+<link rel="canonical" href="https://playmypethuman.com/feedback/">
+<meta name="theme-color" content="#bfe6f7">
+<link rel="icon" type="image/png" href="../media/favicon.png">
+<link rel="stylesheet" href="../pages.css">
+<script src="../liens.js"></script>
+<style>
+.lettre { position: relative; margin-top: 30px; padding: 26px clamp(16px, 4vw, 30px) 28px; border-radius: 22px; text-align: left; background: #fff; }
+.sujets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; } legend { padding: 0 0 10px; font-weight: 700; }
+.sujets label { cursor: pointer; } .sujets input { position: absolute; opacity: 0; }
+.sujets span.choix { display: block; padding: 6px 14px; border-radius: 12px; background: #f6ead3; font-size: 16px; font-weight: 700; transition: background .2s, transform .3s var(--rebond); }
+.sujets input:checked + .choix { background: var(--jaune); transform: rotate(-2deg) scale(1.05); } .sujets input:focus-visible + .choix { outline: 3px solid #17857d; outline-offset: 2px; }
+.lettre label.champ { display: block; margin-top: 22px; font-weight: 700; }
+textarea, .lettre input[type="text"] { display: block; width: 100%; margin-top: 6px; border: 2px solid #ead9bf; border-radius: 14px; background: rgba(255, 255, 255, .92); padding: 12px 14px; font: 17px/1.6 "Trebuchet MS", "Segoe UI", sans-serif; color: var(--encre); } textarea { min-height: 170px; resize: vertical; }
+textarea:focus, .lettre input[type="text"]:focus { outline: none; border-color: #17857d; }
+.piege { position: absolute; left: -5000px; } .pilule[disabled] { opacity: .6; pointer-events: none; }
+.etat { margin-top: 18px; font-weight: 700; } .etat:empty { display: none; } .mention { margin-top: 18px; font-size: 15px; color: var(--doux); }
+</style>
+</head>
+<body>
+<header class="haut"><a href="../"><img src="../media/logo.png" width="640" height="299" alt="My Pet Human"></a>
+  <div class="langues" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="fr">Français</button></div></header>
+<main><div class="feuille">
+  <h1><span class="en"><img src="../media/titre-feedback-en.webp" width="640" height="150" alt="Feedback"></span><span class="fr"><img src="../media/titre-feedback-fr.webp" width="640" height="150" alt="Vos avis"></span></h1>
+  <p class="texte en">I’m making this game on my own, so your feedback really helps me to make it better. I read all of it!</p>
+  <p class="texte fr">Je fabrique ce jeu en solo, alors vos retours m’aident vraiment à l’améliorer. Je les lis tous !</p>
+  <form class="lettre" id="lettre" novalidate>
+    <fieldset class="sujets"><legend><span class="en">I’m writing to you about…</span><span class="fr">Je vous écris à propos de…</span></legend>
+      <label><input type="radio" name="sujet" value="0" checked><span class="choix"><span class="en">an idea</span><span class="fr">une idée</span></span></label>
+      <label><input type="radio" name="sujet" value="1"><span class="choix"><span class="en">a bug</span><span class="fr">un bug</span></span></label>
+      <label><input type="radio" name="sujet" value="2"><span class="choix"><span class="en">something I loved</span><span class="fr">quelque chose que j’ai adoré</span></span></label>
+      <label><input type="radio" name="sujet" value="3"><span class="choix"><span class="en">something that bothers me</span><span class="fr">quelque chose qui m’embête</span></span></label>
+    </fieldset>
+    <label class="champ"><span class="en">Your feedback</span><span class="fr">Votre message</span><textarea id="texte" required maxlength="1500"></textarea></label>
+    <label class="champ"><span class="en">Your email or Discord name, if you’d like an answer</span><span class="fr">Votre mail ou votre nom Discord, si vous voulez une réponse</span><input type="text" id="contact" maxlength="120" autocomplete="off"></label>
+    <label class="champ"><span class="en">Your name, if you want to sign it</span><span class="fr">Votre nom, si vous voulez signer</span><input type="text" id="nom" maxlength="60" autocomplete="nickname"></label>
+    <input class="piege" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="boutons"><button class="pilule" type="submit"><span class="en">Send</span><span class="fr">Envoyer</span></button></div>
+    <p class="etat" id="etat" role="status"></p>
+  </form>
+  <p class="mention"><a href="../discord/"><span class="en">You can also tell me on the Discord.</span><span class="fr">Vous pouvez aussi me le dire sur le Discord.</span></a></p>
+</div></main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, etat = "", texte = $("texte");
+  var T = {
+    en: { vide: "Please write something first. Even one sentence is enough!", part: "Sending…", recu: "I got it. Thank you so much!", rate: "It didn’t get through, but your text is still here. Try again in a minute!", ferme: "This opens in a few days. Until then, tell me on the Discord!" },
+    fr: { vide: "Écrivez d’abord quelque chose. Une seule phrase suffit !", part: "Envoi en cours…", recu: "C’est bien arrivé. Merci beaucoup !", rate: "L’envoi n’a pas marché, mais votre texte est toujours là. Réessayez dans une minute !", ferme: "Ça ouvre dans quelques jours. D’ici là, dites-le-moi sur le Discord !" }
+  };
+  window.redit = function () {
+    $("etat").textContent = etat ? T[langue][etat] : ""; document.title = langue === "fr" ? "Vos avis – Mon humain de compagnie" : "Feedback – My Pet Human";
+  };
+  $("lettre").addEventListener("submit", function (e) {
+    e.preventDefault(); if (!texte.value.trim()) { etat = "vide"; redit(); texte.focus(); return; }
+    if (!LIENS.feedback) { etat = "ferme"; redit(); return; }
+    var bouton = this.querySelector("button"); bouton.disabled = true; etat = "part"; redit();
+    fetch(LIENS.feedback, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subject: +document.querySelector("[name=sujet]:checked").value, letter: texte.value, name: $("nom").value, contact: $("contact").value, website: $("website").value, lang: langue }) })
+      .then(function (r) { if (!r.ok) throw 0; etat = "recu"; texte.value = ""; })
+      .catch(function () { etat = "rate"; })
+      .then(function () { bouton.disabled = false; redit(); });
+  });
+  var racine = document.documentElement, langue = "en";
+  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); if (window.redit) redit(); }
+  [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
+  parle(/[?&]l=fr/.test(location.search) ? "fr" : "en");
+})();
+</script>
+</body>
+</html>

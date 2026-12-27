@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ko-fi – My Pet Human</title>
+<meta name="description" content="Ko-fi of the game My Pet Human.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bfe6f7">
+<link rel="icon" type="image/png" href="../media/favicon.png">
+<link rel="stylesheet" href="../pages.css">
+<script src="../liens.js"></script>
+<script>if (LIENS.kofi) location.replace(LIENS.kofi);</script>
+</head>
+<body>
+<header class="haut"><a href="../"><img src="../media/logo.png" width="640" height="299" alt="My Pet Human"></a>
+  <div class="langues" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="fr">Français</button></div></header>
+<main><div class="feuille">
+  <img class="perso" src="../media/hugo-debout.webp" width="241" height="560" alt="">
+  <h1><span class="en">The Ko-fi page opens soon.</span><span class="fr">La page Ko-fi ouvre bientôt.</span></h1>
+  <p class="texte en">You were about to buy me a coffee, and that’s very kind of you. The page isn’t ready yet, so come back in a few days.</p>
+  <p class="texte fr">Vous alliez m’offrir un café, et c’est très gentil. La page n’est pas encore prête, revenez dans quelques jours.</p>
+  <div class="boutons"><a class="pilule" href="../discord/"><span class="en">Meanwhile, come to the Discord</span><span class="fr">En attendant, venez sur le Discord</span></a><a class="pilule calme" href="../"><span class="en">Back to the game</span><span class="fr">Retour au jeu</span></a></div>
+</div></main>
+<script>
+  var racine = document.documentElement, langue = "en";
+  function parle(l) { langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue; [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); }); if (window.redit) redit(); }
+  [].forEach.call(document.querySelectorAll(".langues button"), function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
+  parle(/[?&]l=fr/.test(location.search) ? "fr" : "en");
+</script>
+</body>
+</html>
