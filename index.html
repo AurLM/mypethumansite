@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Pet Human</title>
+<meta name="description" content="You are a giant alien, and you just brought home a tiny human in a cardboard box. Feed them, build their house and earn their trust. A slow, cosy pet sim for PC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Pet Human">
+<meta property="og:description" content="You are the alien. They are the pet. A slow, cosy pet sim for PC. Coming soon.">
+<meta property="og:image" content="https://aurlm.github.io/mypethuman/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bfe6f7">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/icone-180.png">
+<script>document.documentElement.className = "js";</script>
+<style>
+/* Layout idea: the game's sky behind, big cream sheets on it, the game's own colours (plum, coral, teal, yellow) and its round friendly letters.
+   Modern in how it moves and breathes, but it should feel like the game: warm, a little silly, for everybody. */
+:root {
+  --ciel: #bfe6f7;
+  --feuille: #fff8ea;
+  --encre: #43203f;
+  --doux: #6d4b69;
+  --trait: #ead9bf;
+  --voile: #f6ead3;
+  --corail: #e2485b;
+  --corail-fonce: #b92840;
+  --sarcelle: #17857d;
+  --jaune: #ffcb4d;
+  --accent: var(--corail);
+  --texte: "Trebuchet MS", "Lucida Grande", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --lent: cubic-bezier(.2, .7, .2, 1);
+  --rebond: cubic-bezier(.3, 1.6, .5, 1);
+  --marge: clamp(22px, 5.2vw, 72px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ciel); color: var(--encre); font: 18px/1.6 var(--texte); overflow-x: hidden; }
+body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: min(92vw, 860px); background: url(media/fond.jpg) center top / cover no-repeat; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); z-index: -1; }
+img, video { max-width: 100%; height: auto; display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sarcelle); outline-offset: 3px; border-radius: 10px; }
+html[data-l="fr"] .en, html:not([data-l="fr"]) .fr { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6.2vw, 76px); }
+h2 { font-size: clamp(30px, 4.2vw, 52px); }
+.doux { color: var(--doux); }
+.large { max-width: 1180px; margin: 0 auto; }
+section { padding: 0 16px; margin-top: 26px; scroll-margin-top: 90px; }
+/* every part of the page is a big cream sheet lying on the sky */
+section > .large, #images, footer > .large { background: var(--feuille); border-radius: clamp(22px, 3vw, 36px); padding: clamp(34px, 6vw, 84px) var(--marge); box-shadow: 0 14px 40px rgba(67, 32, 63, .16); }
+.chapo { max-width: 34em; margin-top: 20px; color: var(--doux); font-size: clamp(18px, 1.5vw, 21px); text-wrap: pretty; }
+
+/* things that come in when you reach them */
+.js .r { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--lent), transform .9s var(--lent); transition-delay: var(--d, 0s); }
+.js .r.vu { opacity: 1; transform: none; }
+
+/* top bar */
+.fil { position: fixed; inset: 0 0 auto 0; height: 4px; background: var(--corail); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; }
+.nav { position: sticky; top: 0; z-index: 20; padding: 0 16px; transition: background .3s, box-shadow .3s; }
+.nav.pose { background: rgba(255, 248, 234, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 4px 18px rgba(67, 32, 63, .12); }
+.nav .large { display: flex; align-items: center; gap: 14px; height: 78px; transition: height .3s var(--lent); }
+.nav.pose .large { height: 62px; }
+.marque { margin-right: auto; display: block; transition: transform .4s var(--rebond); }
+.marque:hover { transform: rotate(-3deg) scale(1.05); }
+.marque img { height: 58px; width: auto; transition: height .3s var(--lent); filter: drop-shadow(0 3px 0 rgba(67, 32, 63, .18)); }
+.nav.pose .marque img { height: 46px; }
+.langues { display: flex; border: 2px solid var(--encre); border-radius: 999px; overflow: hidden; background: var(--feuille); font-size: 14px; font-weight: 700; }
+.langues button { padding: 6px 12px; transition: background .2s, color .2s; }
+.langues button[aria-pressed="true"] { background: var(--encre); color: var(--feuille); }
+.pilule { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 14px; background: var(--corail); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 0 var(--corail-fonce); transition: transform .15s var(--lent), box-shadow .15s var(--lent), background .2s; }
+.pilule:hover { background: #ea5567; transform: translateY(-2px); box-shadow: 0 6px 0 var(--corail-fonce); }
+.pilule:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--corail-fonce); }
+
+/* opening */
+.ouverture { margin-top: 10px; text-align: center; }
+.ouverture > .large { padding-top: clamp(34px, 5vw, 64px); }
+.puce { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--jaune); border-radius: 8px; padding: 5px 12px; margin-bottom: 24px; transform: rotate(-1.5deg); }
+.puce.solo { background: #dff3ea; transform: rotate(1.2deg); margin-left: 6px; cursor: pointer; transition: transform .3s var(--rebond), background .2s; }
+.puce.solo:hover { transform: rotate(-1deg) scale(1.06); background: #c9ecdc; }
+.puce.solo b { font-size: 16px; line-height: 1; }
+.lien { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; color: var(--encre); }
+.duo.moi { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.medaillon { display: grid; place-items: center; }
+.portrait { width: min(100%, 250px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; border: 9px solid #fff; background: #fff; box-shadow: 0 16px 30px -14px rgba(67, 32, 63, .5); transform: rotate(-3deg); transition: transform .4s var(--rebond); }
+.portrait:hover { transform: rotate(3deg) scale(1.04); }
+#createur .chapo { max-width: 36em; }
+.vue img.mystere { filter: blur(16px) saturate(1.15); }
+.douceur { margin-top: clamp(30px, 4.5vw, 52px); border-radius: 24px; padding: clamp(22px, 3vw, 34px); background: #dff3ea; }
+.douceur h3 { font-size: clamp(21px, 2.3vw, 28px); font-weight: 700; }
+.douceur .chapo { margin-top: 10px; max-width: 44em; }
+.route { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.8vw, 22px); margin-top: clamp(26px, 4vw, 44px); }
+.route > div { border-radius: 22px; padding: 22px 24px 26px; background: #ffe9d6; }
+.route > div:nth-child(2) { background: #fff0bf; } .route > div:nth-child(3) { background: #e9e2fa; }
+.route h3 { font-size: 20px; font-weight: 700; }
+.route ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.route li { position: relative; padding-left: 26px; font-size: 16.5px; line-height: 1.45; color: var(--doux); }
+.route li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--encre); }
+.route > div:first-child li::before { background: var(--corail); }
+@media (max-width: 760px) { .route { grid-template-columns: 1fr; } .duo.moi { grid-template-columns: 1fr; } .portrait { width: 170px; } }
+.signe { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--sarcelle); }
+.puce.solo i { background: var(--sarcelle); animation: none; }
+.puce i { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); animation: bat 2.4s ease-in-out infinite; }
+@keyframes bat { 50% { transform: scale(.55); } }
+.ouverture .chapo { margin: 24px auto 0; }
+.ouverture h1 span { display: block; }
+.ouverture h1 .deux { color: var(--corail); }
+
+.liste { margin: 32px auto 0; max-width: 500px; }
+.champ { display: flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--encre); border-radius: 18px; padding: 6px 6px 10px; transition: box-shadow .2s; }
+.champ:focus-within { box-shadow: 0 0 0 4px rgba(23, 133, 125, .25); }
+.champ input[type="email"] { flex: 1; min-width: 0; height: 44px; margin-top: 4px; border: 0; background: none; padding: 0 12px; font: 17px var(--texte); color: var(--encre); outline: none; }
+.champ input::placeholder { color: #b5a3b2; }
+.piege { position: absolute; left: -5000px; }
+.etat { margin-top: 14px; font-size: 15px; font-weight: 700; }
+.etat:empty { display: none; }
+.mention { font-size: 14px; color: var(--doux); margin-top: 14px; }
+
+.cadre-zone { perspective: 1400px; margin-top: clamp(34px, 5vw, 60px); }
+.cadre { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(16px, 2.4vw, 28px); border: clamp(5px, .8vw, 9px) solid #fff; overflow: hidden; background: var(--voile); box-shadow: 0 30px 60px -30px rgba(67, 32, 63, .5); transition: transform .5s var(--lent); will-change: transform; }
+.cadre img, .cadre video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cadre [hidden] { display: none; }
+.lecture { position: absolute; left: 50%; bottom: clamp(14px, 3vw, 30px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px 0 18px; border-radius: 16px; background: var(--jaune); font-size: 16px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 0 #d99e1c, 0 14px 30px -10px rgba(67, 32, 63, .5); transition: transform .3s var(--rebond); }
+.lecture:hover { transform: translateX(-50%) scale(1.07) rotate(-1.5deg); }
+.lecture::before { content: ""; border-left: 12px solid var(--encre); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+
+/* the numbers, each in one of the game's colours */
+.chiffres { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: clamp(40px, 6vw, 70px); text-align: center; }
+.chiffres b { display: block; font-size: clamp(32px, 4vw, 50px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.chiffres div:nth-child(1) b { color: #e2485b; } .chiffres div:nth-child(2) b { color: #17857d; } .chiffres div:nth-child(3) b { color: #e88a1a; }
+.chiffres div:nth-child(4) b { color: #7a5cc2; } .chiffres div:nth-child(5) b { color: #3a9a43; } .chiffres div:nth-child(6) b { color: #2b82c9; }
+.chiffres span { font-size: 15px; color: var(--doux); }
+
+/* two columns: words and a picture */
+.duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; margin-top: clamp(30px, 4.5vw, 52px); }
+.duo.inverse { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.duo.inverse > :first-child { order: 2; }
+section > .large > .duo:first-child { margin-top: 0; }
+.vue { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(14px, 1.8vw, 22px); border: clamp(4px, .6vw, 7px) solid #fff; overflow: hidden; background: var(--voile); box-shadow: 0 18px 36px -20px rgba(67, 32, 63, .5); }
+.vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .7s ease, transform 1.4s var(--lent); }
+.vue img.on { opacity: 1; transform: none; }
+.vue.seule { transition: transform .5s var(--rebond); }
+.vue.seule img { opacity: 1; transform: none; transition: transform 1.2s var(--lent); }
+.vue.seule:hover { transform: rotate(-1deg) scale(1.015); }
+.vue.seule:hover img { transform: scale(1.04); }
+
+/* trust, step by step */
+.pas { display: grid; gap: 8px; counter-reset: pas; }
+.pas button { position: relative; text-align: left; padding: 14px 16px 14px 62px; border-radius: 18px; color: var(--doux); transition: color .3s, background .3s; counter-increment: pas; overflow: hidden; }
+.pas button::before { content: counter(pas); position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--voile); color: var(--doux); font-weight: 700; font-size: 16px; transition: background .3s, color .3s, transform .4s var(--rebond); }
+.pas button::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--jaune); transform: scaleX(0); transform-origin: 0 50%; }
+.pas button:hover { color: var(--encre); }
+.pas button[aria-selected="true"] { color: var(--encre); background: #fff; box-shadow: 0 6px 18px -10px rgba(67, 32, 63, .4); }
+.pas button[aria-selected="true"]::before { background: var(--corail); color: #fff; transform: scale(1.1) rotate(-6deg); }
+.pas.auto button[aria-selected="true"]::after { animation: avance 5.5s linear both; }
+@keyframes avance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pas b { display: block; font-size: 20px; font-weight: 700; }
+.pas small { display: grid; grid-template-rows: 0fr; font-size: 16.5px; line-height: 1.5; color: var(--doux); transition: grid-template-rows .45s var(--lent), margin .45s var(--lent); }
+.pas small > span { overflow: hidden; }
+.pas button[aria-selected="true"] small { grid-template-rows: 1fr; margin-top: 4px; }
+.note { margin-top: 20px; font-size: 15.5px; color: var(--doux); }
+.note b { color: var(--corail); }
+
+/* the six humans */
+.humains { display: flex; flex-wrap: wrap; gap: clamp(8px, 2vw, 26px); margin-top: clamp(30px, 4.5vw, 52px); }
+.humains button { flex: 0 0 auto; width: clamp(84px, 12.2vw, 148px); text-align: center; font-size: 16px; font-weight: 700; color: var(--doux); transition: color .25s; }
+.humains img { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 5px solid #fff; box-shadow: 0 8px 18px -10px rgba(67, 32, 63, .5); transform: scale(.9); transition: transform .45s var(--rebond), border-color .25s; }
+.humains button:hover img { transform: scale(.97) rotate(-4deg); }
+.humains button[aria-selected="true"] { color: var(--encre); }
+.humains button[aria-selected="true"] img { transform: scale(1.04); border-color: var(--jaune); }
+.fiches { position: relative; margin-top: 26px; min-height: 8.6em; }
+.fiche { display: none; }
+.fiche.on { display: block; animation: arrive .5s var(--lent); }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+.fiche p { font-size: clamp(24px, 3vw, 38px); font-weight: 700; line-height: 1.15; max-width: 22em; text-wrap: balance; }
+.fiche span.trait { display: block; margin-top: 8px; font-size: clamp(18px, 1.6vw, 22px); color: var(--doux); }
+.fiche span.reve { display: inline-block; margin-top: 16px; font-size: 14.5px; font-weight: 700; background: #ffe3e6; color: #a82d42; border-radius: 999px; padding: 5px 14px; }
+.fiche span.reve::before { content: "♥ "; }
+
+.points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.points li { position: relative; padding-left: 30px; color: var(--doux); font-size: 17px; line-height: 1.5; }
+.points li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 14px; height: 14px; border-radius: 50%; background: var(--corail); }
+.points li:nth-child(2)::before { background: var(--sarcelle); } .points li:nth-child(3)::before { background: var(--jaune); } .points li:nth-child(4)::before { background: #7a5cc2; }
+
+/* the eight homes */
+.voyage { margin-top: clamp(30px, 4.5vw, 52px); }
+.voyage .vue { aspect-ratio: 16 / 8.2; }
+.cap { display: flex; align-items: baseline; gap: 14px; margin-top: 24px; }
+.cap output { font-size: clamp(24px, 3vw, 36px); font-weight: 700; }
+.cap i { font-style: normal; font-size: 14px; font-weight: 700; background: var(--jaune); border-radius: 8px; padding: 2px 9px; font-variant-numeric: tabular-nums; }
+.regle { -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 6px 0 0; background: none; cursor: grab; }
+.regle:active { cursor: grabbing; }
+.regle::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--corail) var(--p, 0%), var(--trait) var(--p, 0%)); }
+.regle::-moz-range-track { height: 10px; border-radius: 5px; background: var(--trait); }
+.regle::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--corail); }
+.regle::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%; background: var(--jaune); border: 4px solid var(--encre); transition: transform .3s var(--rebond); }
+.regle::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--jaune); border: 4px solid var(--encre); }
+.regle:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.etapes { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.etapes button { font-size: 13.5px; color: var(--doux); text-align: center; line-height: 1.3; padding: 4px 2px; transition: color .2s; }
+.etapes button:first-child { text-align: left; } .etapes button:last-child { text-align: right; }
+.etapes button:hover, .etapes button[aria-current="true"] { color: var(--encre); font-weight: 700; }
+
+.apres { display: block; margin-top: 10px; font-weight: 700; color: var(--sarcelle); }
+.paire { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); margin-top: clamp(30px, 4.5vw, 52px); }
+.paire .vue:nth-child(2):hover { transform: rotate(1deg) scale(1.015); }
+
+/* four quiet promises, on four pastel cards */
+.calme { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(22px, 3vw, 34px); }
+.calme div { border-radius: 20px; padding: 20px; background: #dff3ea; transition: transform .4s var(--rebond); }
+.calme div:nth-child(2) { background: #ffe9d6; } .calme div:nth-child(3) { background: #e9e2fa; } .calme div:nth-child(4) { background: #fff0bf; }
+.calme div:hover { transform: translateY(-4px) rotate(-1deg); }
+.calme h3 { font-size: 19px; font-weight: 700; }
+.calme p { margin-top: 6px; font-size: 16px; color: var(--doux); line-height: 1.5; }
+
+/* pictures to flick through */
+#images { max-width: 1180px; margin: 26px auto 0; padding-left: 0; padding-right: 0; overflow: hidden; }
+@media (max-width: 1212px) { #images { margin-left: 16px; margin-right: 16px; } }
+#images > .large { padding: 0 var(--marge); background: none; box-shadow: none; border-radius: 0; }
+.tete { display: flex; align-items: flex-end; gap: 20px; }
+.piste { display: flex; gap: clamp(12px, 1.6vw, 20px); overflow-x: auto; margin-top: clamp(26px, 4vw, 44px); padding: 6px var(--marge) 10px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.piste::-webkit-scrollbar { display: none; }
+.piste.tire { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.piste button { flex: 0 0 min(74vw, 600px); scroll-snap-align: center; border-radius: clamp(12px, 1.6vw, 20px); border: 5px solid #fff; overflow: hidden; background: var(--voile); cursor: inherit; box-shadow: 0 12px 24px -16px rgba(67, 32, 63, .5); transition: transform .4s var(--rebond); }
+.piste img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; pointer-events: none; }
+.piste button:hover { transform: rotate(-1deg) scale(1.02); }
+.piste button:nth-child(even):hover { transform: rotate(1deg) scale(1.02); }
+.fleches { display: flex; gap: 8px; margin-left: auto; }
+.rond { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--encre); background: var(--feuille); display: grid; place-items: center; font-size: 19px; font-weight: 700; transition: background .2s, color .2s, transform .3s var(--rebond); }
+.rond:hover { background: var(--jaune); transform: scale(1.1); }
+
+dialog { border: 0; padding: 0; background: none; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; color: #fff; }
+dialog::backdrop { background: rgba(50, 22, 47, .93); }
+.loupe { height: 100%; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 20px; }
+.loupe img { max-width: min(1400px, 100%); max-height: calc(100dvh - 110px); border-radius: 18px; border: 6px solid #fff; }
+.loupe p { display: flex; align-items: center; gap: 14px; padding-top: 14px; font-size: 16px; font-weight: 700; }
+.loupe .rond { color: var(--encre); }
+
+/* the last word: one plum sheet, the colour of the alien's jumper */
+.fin { text-align: center; }
+.fin > .large { background: #6e2a52; color: #fff; }
+.fin .puce { margin-bottom: 20px; color: var(--encre); }
+.fin .chapo { margin: 18px auto 0; color: #f1d9e6; }
+.fin .champ { border-color: #fff; }
+.fin .mention { color: #e3c3d5; }
+
+footer { padding: 26px 16px 50px; font-size: 15px; color: var(--doux); }
+footer > .large { padding-top: 14px; padding-bottom: 26px; }
+footer details { border-bottom: 2px solid var(--trait); }
+footer summary { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; cursor: pointer; font-weight: 700; color: var(--encre); list-style: none; }
+footer summary::-webkit-details-marker { display: none; }
+footer summary::after { content: "+"; font-size: 22px; transition: transform .3s var(--rebond); }
+footer details[open] summary::after { transform: rotate(45deg); }
+.config { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 0 20px; }
+.config ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.config li { margin: 3px 0; }
+.config h3 { font-size: 15px; color: var(--encre); }
+footer .bas { margin-top: 22px; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .duo, .duo.inverse { grid-template-columns: minmax(0, 1fr); }
+  .duo.inverse > :first-child { order: 0; }
+  .duo .vue { order: -1; }
+  .chiffres { grid-template-columns: repeat(3, 1fr); gap: 24px 12px; }
+  .calme { grid-template-columns: 1fr 1fr; }
+  .etapes { display: none; }
+  .voyage .vue { aspect-ratio: 16 / 9; }
+  .humains { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .humains button { width: auto; }
+  .humains img { width: 80%; margin-left: auto; margin-right: auto; }
+  .config { grid-template-columns: 1fr; }
+  .nav .pilule { display: none; }
+}
+@media (max-width: 480px) {
+  section, .nav, footer { padding-left: 10px; padding-right: 10px; }
+  #images { margin-left: 10px; margin-right: 10px; }
+  .paire { grid-template-columns: 1fr; }
+  .champ .pilule { padding: 0 14px; }
+  .fleches { display: none; }
+  .marque img, .nav.pose .marque img { height: 44px; }
+  .nav .large, .nav.pose .large { height: 60px; }
+  .lecture { height: 42px; font-size: 14.5px; padding: 0 16px 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .r { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="fil" id="fil"></div>
+
+<header class="nav" id="nav">
+  <div class="large">
+    <a class="marque" href="#haut"><img src="media/logo.png" width="640" height="299" alt="My Pet Human"></a>
+    <div class="langues" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="fr" aria-pressed="false">Français</button>
+    </div>
+    <a class="pilule" href="#prevenir"><span class="en">Get notified</span><span class="fr">Me prévenir</span></a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <section class="ouverture">
+    <div class="large">
+      <p class="puce r"><i></i><span class="en">Coming soon · Windows PC</span><span class="fr">Bientôt · PC Windows</span></p>
+      <a class="puce solo r" href="#createur" style="--d:.03s"><i></i><span class="en">Made by a solo indie game dev</span><span class="fr">Créé par un développeur indépendant, en solo</span><b aria-hidden="true">&rsaquo;</b></a>
+      <h1 class="r" style="--d:.05s">
+        <span class="en">You are the alien.</span><span class="en deux">They are the pet.</span>
+        <span class="fr">Vous êtes l’alien.</span><span class="fr deux">L’animal de compagnie, c’est lui.</span>
+      </h1>
+      <p class="chapo r en" style="--d:.12s">You’ve just brought home a tiny human in a cardboard box, and they are terrified of you. It’s up to you to feed them, build them a home and slowly earn their trust.</p>
+      <p class="chapo r fr" style="--d:.12s">Vous venez de ramener un tout petit humain dans une boîte en carton, et il a très peur de vous. À vous de le nourrir, de lui construire une maison et de gagner sa confiance petit à petit.</p>
+
+      <form class="liste r" style="--d:.18s" method="post" target="_blank" novalidate>
+        <div class="champ">
+          <input type="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email">
+          <input class="piege" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="pilule" type="submit"><span class="en">Notify me</span><span class="fr">Prévenez-moi</span></button>
+        </div>
+        <p class="etat" role="status"></p>
+        <p class="mention en">One email when the Steam page opens, then one for each big update.</p>
+        <p class="mention fr">Un mail à l’ouverture de la page Steam, puis un à chaque grosse mise à jour.</p>
+      </form>
+
+      <div class="cadre-zone r" style="--d:.24s">
+        <div class="cadre" id="cadre">
+          <img id="affiche" src="media/hero.jpg" width="1232" height="706" alt="A giant green alien leans over a small open house; six tiny humans wave in front of it">
+          <video id="film" hidden controls playsinline preload="none" poster="media/hero.jpg" data-src="media/trailer.mp4"></video>
+          <button class="lecture" id="lecture" type="button"><span class="en">Watch the trailer</span><span class="fr">Voir la bande-annonce</span></button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="createur">
+    <div class="large">
+      <div class="duo moi">
+        <div class="medaillon r">
+        <img class="portrait" src="media/creator.jpg" width="560" height="700" loading="lazy" alt="The creator of My Pet Human">
+        </div>
+        <div class="r">
+          <p class="puce"><i></i><span class="en">The creator</span><span class="fr">Le créateur</span></p>
+          <h2><span class="en">Hey!</span><span class="fr">Salut !</span></h2>
+          <p class="chapo en">After my master’s in game design, I wanted to take some time off, and I happened to play a lot of Tamagotchi and The Sims. So I decided to make a game that is a bit of both.</p>
+          <p class="chapo fr">Après mon master en game design, j’ai voulu faire une pause, et je me suis retrouvé à beaucoup jouer à Tamagotchi et aux Sims. Alors j’ai décidé de créer un jeu qui soit un peu des deux.</p>
+          <p class="chapo en">I hope everyone can enjoy the game I’ve been working on for the past year!</p>
+          <p class="chapo fr">J’espère que tout le monde s’amusera avec le jeu sur lequel je travaille depuis un an !</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="confiance">
+    <div class="large">
+      <h2 class="r"><span class="en">They don’t like you!</span><span class="fr">Il ne vous aime pas !</span></h2>
+      <p class="chapo r en">Since you’ve just kidnapped them, you’ll need to earn their trust little by little!</p>
+      <p class="chapo r fr">Comme vous venez de le kidnapper, il va falloir gagner sa confiance petit à petit !</p>
+      <div class="duo r">
+        <div>
+          <div class="pas auto" id="pas" role="tablist">
+            <button type="button" role="tab" aria-selected="true"><b><span class="en">Day one</span><span class="fr">Premier jour</span></b><small><span><span class="en">Hiding in the naughty corner</span><span class="fr">Caché au coin, comme un enfant puni</span></span></small></button>
+            <button type="button" role="tab" aria-selected="false"><b><span class="en">A first meal</span><span class="fr">Un premier repas</span></b><small><span><span class="en">Food as always brought all of us closer</span><span class="fr">La nourriture, comme toujours, ça rapproche tout le monde</span></span></small></button>
+            <button type="button" role="tab" aria-selected="false"><b><span class="en">A first step</span><span class="fr">Un premier pas</span></b><small><span><span class="en">Petting a human? Are we zoo creatures?</span><span class="fr">Caresser un humain ? On est des animaux de zoo ?</span></span></small></button>
+            <button type="button" role="tab" aria-selected="false"><b><span class="en">And after that?</span><span class="fr">Et ensuite ?</span></b><small><span><span class="en">That part is yours to discover.</span><span class="fr">Ça, c’est à vous de le découvrir.</span></span></small></button>
+          </div>
+          <p class="note en"><b>Be careful though:</b> if you push them too hard, they might try to run away.</p>
+          <p class="note fr"><b>Attention quand même :</b> si vous le brusquez trop, il pourrait essayer de s’enfuir.</p>
+        </div>
+        <div class="vue" id="vue-pas">
+          <img class="on" src="media/trust-1.jpg" width="1600" height="900" alt="A small human huddles in the corner of a bare room while two big green hands rest on the wall">
+          <img src="media/trust-2.jpg" width="1600" height="900" loading="lazy" alt="The human covers his face after tasting the food, the alien's arm next to him">
+          <img src="media/trust-3.jpg" width="1600" height="900" loading="lazy" alt="The alien's open hand passes close to the human, who stays where he is">
+          <img class="mystere" src="media/trust-4.jpg" width="1600" height="900" loading="lazy" alt="A blurred picture: this part is for you to discover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="humains">
+    <div class="large">
+      <h2 class="r"><span class="en">Play as one of the 6 characters with unique personalities.</span><span class="fr">Incarnez l’un des 6 personnages aux personnalités uniques.</span></h2>
+      <div class="humains r" id="humains" role="tablist">
+        <button type="button" role="tab" aria-selected="true"><img src="media/humain-zoe.jpg" width="240" height="240" alt="">Zoé</button>
+        <button type="button" role="tab" aria-selected="false"><img src="media/humain-hugo.jpg" width="240" height="240" loading="lazy" alt="">Hugo</button>
+        <button type="button" role="tab" aria-selected="false"><img src="media/humain-colette.jpg" width="240" height="240" loading="lazy" alt="">Colette</button>
+        <button type="button" role="tab" aria-selected="false"><img src="media/humain-ines.jpg" width="240" height="240" loading="lazy" alt="">Inès</button>
+        <button type="button" role="tab" aria-selected="false"><img src="media/humain-auguste.jpg" width="240" height="240" loading="lazy" alt="">Auguste</button>
+        <button type="button" role="tab" aria-selected="false"><img src="media/humain-basile.jpg" width="240" height="240" loading="lazy" alt="">Basile</button>
+      </div>
+      <div class="fiches r" id="fiches">
+        <div class="fiche on"><p><span class="en">Zoé, the artist.</span><span class="fr">Zoé, l’artiste.</span></p><span class="trait"><span class="en">She paints on absolutely everything she can find.</span><span class="fr">Elle peint sur absolument tout ce qu’elle trouve.</span></span></div>
+        <div class="fiche"><p><span class="en">Hugo, the night owl.</span><span class="fr">Hugo, l’oiseau de nuit.</span></p><span class="trait"><span class="en">He stays up all night and only showers in theory.</span><span class="fr">Il vit la nuit et ne se lave qu’en théorie.</span></span></div>
+        <div class="fiche"><p><span class="en">Colette, the retiree in a hurry.</span><span class="fr">Colette, la retraitée pressée.</span></p><span class="trait"><span class="en">She has seen it all, and she loves to remind you of it.</span><span class="fr">Elle a tout vu, et elle adore vous le rappeler.</span></span></div>
+        <div class="fiche"><p><span class="en">Inès, the champion.</span><span class="fr">Inès, la championne.</span></p><span class="trait"><span class="en">She warms up before doing anything, even sitting down.</span><span class="fr">Elle s’échauffe avant de faire quoi que ce soit, même s’asseoir.</span></span></div>
+        <div class="fiche"><p><span class="en">Auguste, the baron.</span><span class="fr">Auguste, le baron.</span></p><span class="trait"><span class="en">He lost his fortune, but he would rather you didn’t mention it.</span><span class="fr">Il a perdu sa fortune, mais il préfère qu’on n’en parle pas.</span></span></div>
+        <div class="fiche"><p><span class="en">Basile, the tinkerer.</span><span class="fr">Basile, le bricoleur.</span></p><span class="trait"><span class="en">He is stubborn and clever, and he keeps far too much cardboard.</span><span class="fr">Il est têtu et malin, et il garde beaucoup trop de carton.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="maison">
+    <div class="large">
+      <div class="duo inverse">
+        <div class="r">
+          <h2><span class="en">Build them their own homes</span><span class="fr">Construisez-lui sa propre maison</span></h2>
+          <p class="chapo en">Build them their dream home step by step by adding furniture and rooms. But keep in mind that they have a mind of their own regarding home interior decoration!</p>
+          <p class="chapo fr">Construisez-lui la maison de ses rêves petit à petit, en ajoutant des meubles et des pièces. Mais n’oubliez pas qu’il a son propre avis sur la décoration intérieure !</p>
+        </div>
+        <div class="vue seule r"><img src="media/shot-03.jpg" width="1600" height="900" loading="lazy" alt="The house seen from above, with rooms placed on a grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compagnie">
+    <div class="large">
+      <div class="duo">
+        <div class="r">
+          <h2><span class="en">Sometimes they feel lonely.</span><span class="fr">Parfois, il se sent seul.</span></h2>
+          <p class="chapo en">After a while, your human may start to miss having someone their own size around. Keep an eye on what they draw on the walls, because it might be a hint about who they would like to meet.</p>
+          <p class="chapo fr">Au bout d’un moment, votre humain peut avoir envie de quelqu’un à sa taille. Regardez bien ce qu’il dessine sur les murs, c’est peut-être un indice sur celui ou celle qu’il aimerait rencontrer.</p>
+        </div>
+        <div class="vue seule r"><img src="media/pets.jpg" width="1600" height="900" loading="lazy" alt="A small human sits in front of a drawing she made on the wall"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jeux">
+    <div class="large">
+      <h2 class="r"><span class="en">Play together.</span><span class="fr">Jouez ensemble.</span></h2>
+      <p class="chapo r en">Once they trust you, you can play little games together, like hide and seek or rock paper scissors. <span class="apres">More games to play with your humans will come later.</span></p>
+      <p class="chapo r fr">Une fois qu’il vous fait confiance, vous pouvez jouer ensemble à des petits jeux, comme cache-cache ou chifoumi. <span class="apres">D’autres jeux pour jouer avec vos humains arriveront plus tard.</span></p>
+      <div class="paire">
+        <div class="vue seule r"><img src="media/play-1.jpg" width="1600" height="900" loading="lazy" alt="Rock paper scissors: the human holds out a fist under the alien's hand"></div>
+        <div class="vue seule r" style="--d:.1s"><img src="media/play-3.jpg" width="1600" height="900" loading="lazy" alt="Hide and seek: the alien looks over the wall of an empty room"></div>
+      </div>
+      <div class="douceur r">
+        <h3><span class="en">A calm game that stays by your side</span><span class="fr">Un jeu tranquille qui reste à vos côtés</span></h3>
+        <p class="chapo en">My Pet Human is slow and gentle on purpose. You can leave it open in a corner of your screen while you do something else, and come back whenever your human needs you.</p>
+        <p class="chapo fr">Mon humain de compagnie est volontairement lent et doux. Vous pouvez le laisser ouvert dans un coin de l’écran pendant que vous faites autre chose, et revenir quand votre humain a besoin de vous.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="images">
+    <div class="large tete r">
+      <h2><span class="en">A few pictures of my game</span><span class="fr">Quelques images de mon jeu</span></h2>
+      <div class="fleches"><button class="rond" type="button" id="g" aria-label="Previous">←</button><button class="rond" type="button" id="d" aria-label="Next">→</button></div>
+    </div>
+    <div class="piste r" id="piste"></div>
+  </section>
+
+  <section id="route">
+    <div class="large">
+      <h2 class="r"><span class="en">What I’m working on.</span><span class="fr">Ce sur quoi je travaille.</span></h2>
+      <!-- ROADMAP. To add a line: copy one <li>…</li> inside the right column and change both texts (English, then French).
+           To move a line: cut it and paste it in another column. An empty column can stay empty. -->
+      <div class="route r">
+        <div>
+          <h3><span class="en">Right now</span><span class="fr">En ce moment</span></h3>
+          <ul>
+            <li><span class="en">Getting the Steam page ready</span><span class="fr">Préparer la page Steam</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="en">Up next</span><span class="fr">Juste après</span></h3>
+          <ul>
+            <li><span class="en">Opening the Steam page</span><span class="fr">Ouvrir la page Steam</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="en">Later</span><span class="fr">Plus tard</span></h3>
+          <ul>
+            <li><span class="en">More games to play with your humans</span><span class="fr">D’autres jeux pour jouer avec vos humains</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" id="prevenir">
+    <div class="large">
+      <p class="puce r"><i></i><span class="en">Coming soon</span><span class="fr">Bientôt disponible</span></p>
+      <h2 class="r"><span class="en">Want to know when it comes out?</span><span class="fr">Envie de savoir quand il sort ?</span></h2>
+      <p class="chapo r en">My Pet Human is coming to PC. Leave your email and I’ll write to you when the Steam page opens, and then for each big update.</p>
+      <p class="chapo r fr">Mon humain de compagnie arrive sur PC. Laissez votre adresse et je vous écrirai à l’ouverture de la page Steam, puis à chaque grosse mise à jour.</p>
+      <form class="liste r" method="post" target="_blank" novalidate>
+        <div class="champ">
+          <input type="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email">
+          <input class="piege" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="pilule" type="submit"><span class="en">Notify me</span><span class="fr">Prévenez-moi</span></button>
+        </div>
+        <p class="etat" role="status"></p>
+        <p class="mention en">Your address is used only for these emails. Each one has a link to unsubscribe.</p>
+        <p class="mention fr">Votre adresse sert uniquement à ces mails. Chacun contient un lien pour vous désinscrire.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="large">
+    <details>
+      <summary><span class="en">System requirements</span><span class="fr">Configuration requise</span></summary>
+      <div class="config">
+        <div>
+          <h3>Minimum</h3>
+          <ul>
+            <li>Windows 10 (64-bit)</li>
+            <li><span class="en">Dual-core processor, 2 GHz</span><span class="fr">Processeur double cœur, 2 GHz</span></li>
+            <li><span class="en">4 GB RAM</span><span class="fr">4 Go de RAM</span></li>
+            <li><span class="en">Any card or integrated chip with DirectX 11</span><span class="fr">Toute carte ou puce intégrée compatible DirectX 11</span></li>
+            <li><span class="en">300 MB of storage</span><span class="fr">300 Mo d’espace disque</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="en">Recommended</span><span class="fr">Recommandée</span></h3>
+          <ul>
+            <li><span class="en">Windows 10 or 11 (64-bit)</span><span class="fr">Windows 10 ou 11 (64-bit)</span></li>
+            <li><span class="en">Quad-core processor, 2.5 GHz</span><span class="fr">Processeur quatre cœurs, 2,5 GHz</span></li>
+            <li><span class="en">8 GB RAM</span><span class="fr">8 Go de RAM</span></li>
+            <li><span class="en">Dedicated card with DirectX 11</span><span class="fr">Carte dédiée compatible DirectX 11</span></li>
+            <li><span class="en">300 MB of storage</span><span class="fr">300 Mo d’espace disque</span></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><span class="en">19 languages</span><span class="fr">19 langues</span></summary>
+      <p style="padding-bottom:20px">English, Français, Español, Português, Português (Brasil), Italiano, Deutsch, Nederlands, Svenska, Polski, Русский, Українська, Türkçe, Bahasa Indonesia, Tiếng Việt, 简体中文, 繁體中文, 日本語, 한국어</p>
+    </details>
+    <p class="bas">© 2026 LePetitHumain · My Pet Human / Mon humain de compagnie · <a class="lien" href="#createur"><span class="en">Made by a solo indie game dev: meet the creator</span><span class="fr">Créé par un développeur indépendant, en solo : qui est-ce ?</span></a> · <span class="en">Single-player, mouse and keyboard.</span><span class="fr">Un joueur, souris et clavier.</span></p>
+    <p><span class="en">Trailer music: “Subtle Motion” by VitMatNotes.</span><span class="fr">Musique de la bande-annonce : « Subtle Motion » de VitMatNotes.</span></p>
+  </div>
+</footer>
+
+<dialog id="loupe">
+  <div class="loupe">
+    <img id="loupe-image" alt="">
+    <p><button class="rond" type="button" id="loupe-g" aria-label="Previous">←</button><span id="loupe-texte"></span><button class="rond" type="button" id="loupe-d" aria-label="Next">→</button><button class="rond" type="button" id="loupe-x" aria-label="Close">✕</button></p>
+  </div>
+</dialog>
+
+<script>
+// Mailing list. The emailing service keeps the addresses, sends one email to everybody in one click and shows the numbers (sign-ups, opens, clicks).
+// adresse: the address the service gives for its sign-up form (in its "HTML" embed code, the action="https://..." of the <form>). While it is empty, the forms answer "opens very soon".
+// champ: the name of the email field in that same code (Brevo: "EMAIL"; others: "email" or "fields[email]"). plus: the other fields that code sends along.
+var LISTE = { adresse: "", champ: "EMAIL", plus: { email_address_check: "", locale: "en" } };
+
+(function () {
+  var racine = document.documentElement, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T = {
+    en: { envoye: "Thank you! If you get an email asking you to confirm, click its link and you are on the list.", vide: "Please type a valid email address.", ferme: "The list opens very soon. Come back in a few days.",
+      vues: ["The first day", "The plan of the house", "At home", "New friends", "A wary human and his cat", "Night in the house"] },
+    fr: { envoye: "Merci ! Si vous recevez un mail de confirmation, cliquez sur son lien et vous êtes sur la liste.", vide: "Tapez une adresse mail valide.", ferme: "La liste ouvre très bientôt. Revenez dans quelques jours.",
+      vues: ["Le premier jour", "Le plan de la maison", "À la maison", "De nouveaux amis", "Un humain méfiant et son chat", "La nuit dans la maison"] }
+  };
+  var langue = "en";
+
+  // what comes in as you scroll, and the numbers that count up
+  var vus = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add("vu"); vus.unobserve(e.target); $$("[data-n]").forEach(function (b) { if (e.target.contains(b)) compte(b); }); });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: .08 }) : null;
+  $$(".r").forEach(function (e) { if (vus) vus.observe(e); else e.classList.add("vu"); });
+  function compte(b) {
+    if (calme || b.fait) return; b.fait = true; var n = +b.getAttribute("data-n"), plus = b.getAttribute("data-plus") || "", t0 = performance.now();
+    (function pas(t) { var k = Math.min(1, (t - t0) / 1100); k = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * k) + (k === 1 ? plus : ""); if (k < 1) requestAnimationFrame(pas); })(t0);
+  }
+
+  // the top bar and the thin line that follows the page
+  var nav = $("#nav"), fil = $("#fil"), attend = false;
+  function defile() { attend = false; var h = racine.scrollHeight - innerHeight; nav.classList.toggle("pose", scrollY > 8); fil.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }
+  addEventListener("scroll", function () { if (!attend) { attend = true; requestAnimationFrame(defile); } }, { passive: true }); defile();
+
+  // the big picture leans towards the pointer; the button starts the trailer in place
+  var cadre = $("#cadre"), film = $("#film");
+  if (!calme && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    cadre.parentNode.addEventListener("pointermove", function (e) { var r = cadre.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; if (film.hidden) cadre.style.transform = "rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 4).toFixed(2) + "deg) scale(1.01)"; });
+    cadre.parentNode.addEventListener("pointerleave", function () { cadre.style.transform = ""; });
+  }
+  $("#lecture").addEventListener("click", function () { cadre.style.transform = ""; $("#affiche").hidden = true; this.hidden = true; film.hidden = false;
+    // the whole file is loaded first (it is small): that way the bar can jump to any moment, whatever the host
+    var ou = film.getAttribute("data-src"); function joue(src) { film.src = src; var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+    fetch(ou).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { joue(URL.createObjectURL(b)); }).catch(function () { joue(ou); });
+  });
+
+  // a row of tabs that swaps pictures or cards
+  function onglets(boutons, montre) {
+    boutons.forEach(function (b, i) {
+      b.addEventListener("click", function () { choisit(i, true); });
+      b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!d) return; e.preventDefault(); var j = (i + d + boutons.length) % boutons.length; choisit(j, true); boutons[j].focus(); });
+    });
+    function choisit(i, main) { boutons.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; }); montre(i, main); }
+    return choisit;
+  }
+  function image(vue, i) { [].forEach.call(vue.children, function (im, k) { im.classList.toggle("on", k === i); }); }
+
+  // trust: the steps play by themselves until you touch them
+  var pas = $("#pas"), etape = 0, auto = !calme, minuterie = 0, visible = false;
+  var vaPas = onglets($$("#pas button"), function (i, main) { etape = i; image($("#vue-pas"), i); if (main) { auto = false; pas.classList.remove("auto"); clearTimeout(minuterie); } });
+  function suite() { clearTimeout(minuterie); if (!auto || !visible) return; minuterie = setTimeout(function () { vaPas((etape + 1) % 4, false); suite(); }, 5500); }
+  if (!auto) pas.classList.remove("auto");
+  if (vus) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && auto) { vaPas(etape, false); pas.classList.remove("auto"); void pas.offsetWidth; pas.classList.add("auto"); } suite(); }, { threshold: .35 }).observe(pas);
+
+  // the six humans
+  var fiches = $$("#fiches .fiche");
+  var vaHumain = onglets($$("#humains button"), function (i) { fiches.forEach(function (f, k) { f.classList.toggle("on", k === i); }); });
+  if (window.matchMedia("(hover: hover)").matches) $$("#humains button").forEach(function (b, i) { b.addEventListener("pointerenter", function () { vaHumain(i); }); });
+
+  // the strip of pictures: drag it, or click one to see it large
+  var piste = $("#piste"), VUES = [2, 3, 1, 4, 6, 7], N = VUES.length, loupe = $("#loupe"), vue = 0;
+  for (var n = 1; n <= N; n++) (function (n) {
+    var b = document.createElement("button"); b.type = "button"; var im = document.createElement("img"); im.src = "media/shot-0" + VUES[n - 1] + ".jpg"; im.width = 1600; im.height = 900; im.loading = "lazy"; im.alt = ""; im.draggable = false;
+    b.appendChild(im); b.addEventListener("click", function () { if (!bouge) ouvre(n - 1); }); piste.appendChild(b);
+  })(n);
+  var tire = false, bouge = false, x0 = 0, s0 = 0;
+  piste.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; tire = true; bouge = false; x0 = e.clientX; s0 = piste.scrollLeft; });
+  addEventListener("pointermove", function (e) { if (!tire) return; var dx = e.clientX - x0; if (Math.abs(dx) > 6 && !bouge) { bouge = true; piste.classList.add("tire"); } if (bouge) piste.scrollLeft = s0 - dx; });
+  addEventListener("pointerup", function () { if (!tire) return; tire = false; piste.classList.remove("tire"); setTimeout(function () { bouge = false; }, 0); });
+  function pousse(d) { var l = piste.firstChild.getBoundingClientRect().width + 20; piste.scrollBy({ left: d * l, behavior: calme ? "auto" : "smooth" }); }
+  $("#g").addEventListener("click", function () { pousse(-1); }); $("#d").addEventListener("click", function () { pousse(1); });
+  function ouvre(i) { vue = (i + N) % N; $("#loupe-image").src = "media/shot-0" + VUES[vue] + ".jpg"; $("#loupe-image").alt = T[langue].vues[vue]; $("#loupe-texte").textContent = T[langue].vues[vue]; if (!loupe.open && loupe.showModal) loupe.showModal(); }
+  $("#loupe-g").addEventListener("click", function () { ouvre(vue - 1); }); $("#loupe-d").addEventListener("click", function () { ouvre(vue + 1); }); $("#loupe-x").addEventListener("click", function () { loupe.close(); });
+  loupe.addEventListener("click", function (e) { if (e.target === loupe || e.target.className === "loupe") loupe.close(); });
+  loupe.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") ouvre(vue - 1); if (e.key === "ArrowRight") ouvre(vue + 1); });
+
+  // the sign-up forms (the one at the top and the one at the bottom)
+  var ouverte = !!LISTE.adresse, etats = [];
+  $$("form.liste").forEach(function (form, k) {
+    var mail = form.querySelector("input[type=email]"), piege = form.querySelector(".piege"), ligne = form.querySelector(".etat"); etats[k] = "";
+    function etat(cle) { etats[k] = cle; ligne.textContent = cle ? T[langue][cle] : ""; } form.redit = function () { etat(etats[k]); };
+    if (ouverte) { form.action = LISTE.adresse; mail.name = LISTE.champ; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (piege.value) return; // filled only by robots
+      if (!mail.value || !mail.checkValidity()) { etat("vide"); mail.focus(); return; }
+      if (!ouverte) { etat("ferme"); return; }
+      var corps = new URLSearchParams(); corps.set(LISTE.champ, mail.value); for (var c in LISTE.plus || {}) corps.set(c, c === "locale" ? langue : LISTE.plus[c]);
+      fetch(LISTE.adresse, { method: "POST", mode: "no-cors", body: corps })
+        .then(function () { etat("envoye"); mail.value = ""; })
+        .catch(function () { form.submit(); }); // if the browser blocks it, open the service's own page instead
+    });
+  });
+
+  // English or French
+  function parle(l) {
+    langue = l === "fr" ? "fr" : "en"; racine.setAttribute("data-l", langue); racine.lang = langue;
+    document.title = langue === "fr" ? "Mon humain de compagnie" : "My Pet Human";
+    $$(".langues button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-l") === langue ? "true" : "false"); });
+    $$("form.liste").forEach(function (f) { f.querySelector("input[type=email]").placeholder = langue === "fr" ? "nom@exemple.fr" : "name@example.com"; f.redit(); });
+    [].forEach.call(piste.children, function (b, k) { b.setAttribute("aria-label", T[langue].vues[k]); });
+  }
+  $$(".langues button").forEach(function (b) { b.addEventListener("click", function () { parle(b.getAttribute("data-l")); }); });
+  parle("en"); // the page always opens in English; French is one click away
+})();
+</script>
+</body>
+</html>
