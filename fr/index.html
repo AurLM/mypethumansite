@@ -100,18 +100,8 @@ section > .large, #images, footer > .large { background: var(--feuille); border-
 .portrait:hover { transform: rotate(3deg) scale(1.04); }
 #createur .chapo { max-width: 36em; }
 .vue img.mystere { filter: blur(16px) saturate(1.15); }
-.douceur { margin-top: clamp(30px, 4.5vw, 52px); border-radius: 24px; padding: clamp(22px, 3vw, 34px); background: #dff3ea; }
-.douceur h3 { font-size: clamp(21px, 2.3vw, 28px); font-weight: 700; }
-.douceur .chapo { margin-top: 10px; max-width: 44em; }
-.route { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.8vw, 22px); margin-top: clamp(26px, 4vw, 44px); }
-.route > div { border-radius: 22px; padding: 22px 24px 26px; background: #ffe9d6; }
-.route > div:nth-child(2) { background: #fff0bf; } .route > div:nth-child(3) { background: #e9e2fa; }
-.route h3 { font-size: 20px; font-weight: 700; }
-.route ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-.route li { position: relative; padding-left: 26px; font-size: 16.5px; line-height: 1.45; color: var(--doux); }
-.route li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--encre); }
-.route > div:first-child li::before { background: var(--corail); }
-@media (max-width: 760px) { .route { grid-template-columns: 1fr; } .duo.moi { grid-template-columns: 1fr; } .portrait { width: 170px; } }
+.route { margin-top: clamp(26px, 4vw, 44px); border-radius: 22px; padding: clamp(34px, 6vw, 64px) 24px; background: #fff0bf; text-align: center; font-size: clamp(26px, 4.4vw, 44px); font-weight: 700; letter-spacing: .06em; }
+@media (max-width: 760px) { .duo.moi { grid-template-columns: 1fr; } .portrait { width: 170px; } }
 .signe { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--sarcelle); }
 .puce i { width: 8px; height: 8px; border-radius: 50%; background: var(--corail); animation: bat 2.4s ease-in-out infinite; }
 @keyframes bat { 50% { transform: scale(.55); } }
@@ -254,7 +244,6 @@ section > .large > .duo:first-child { margin-top: 0; }
 .etapes button:first-child { text-align: left; } .etapes button:last-child { text-align: right; }
 .etapes button:hover, .etapes button[aria-current="true"] { color: var(--encre); font-weight: 700; }
 
-.apres { display: block; margin-top: 10px; font-weight: 700; color: var(--sarcelle); }
 .paire { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); margin-top: clamp(30px, 4.5vw, 52px); }
 .paire .vue:nth-child(2):hover { transform: rotate(1deg) scale(1.015); }
 
@@ -515,11 +504,11 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
       </div>
       <div class="fiches r" id="fiches">
         <div class="fiche on"><p><span class="fr">Zoé, l’artiste.</span></p><span class="trait"><span class="fr">Elle peint sur absolument tout ce qu’elle trouve.</span></span></div>
-        <div class="fiche"><p><span class="fr">Hugo, l’oiseau de nuit.</span></p><span class="trait"><span class="fr">Il vit la nuit et ne se lave qu’en théorie.</span></span></div>
-        <div class="fiche"><p><span class="fr">Colette, la retraitée pressée.</span></p><span class="trait"><span class="fr">Elle a tout vu, et elle adore vous le rappeler.</span></span></div>
-        <div class="fiche"><p><span class="fr">Inès, la championne.</span></p><span class="trait"><span class="fr">Elle s’échauffe avant de faire quoi que ce soit, même s’asseoir.</span></span></div>
+        <div class="fiche"><p><span class="fr">Hugo, le scientifique.</span></p><span class="trait"><span class="fr">Il veille toute la nuit pour n’étudier rien du tout.</span></span></div>
+        <div class="fiche"><p><span class="fr">Colette, la mamie.</span></p><span class="trait"><span class="fr">Elle en a vu beaucoup, et vous avez intérêt à vous en souvenir.</span></span></div>
+        <div class="fiche"><p><span class="fr">Inès, la fan de fitness.</span></p><span class="trait"><span class="fr">Bon… bonne chance.</span></span></div>
         <div class="fiche"><p><span class="fr">Auguste, le baron.</span></p><span class="trait"><span class="fr">Il a perdu sa fortune, mais il préfère qu’on n’en parle pas.</span></span></div>
-        <div class="fiche"><p><span class="fr">Basile, le bricoleur.</span></p><span class="trait"><span class="fr">Il est têtu et malin, et il garde beaucoup trop de carton.</span></span></div>
+        <div class="fiche"><p><span class="fr">Basile, le bricoleur.</span></p><span class="trait"><span class="fr">Une addiction inquiétante au carton.</span></span></div>
       </div>
     </div>
   </section>
@@ -543,7 +532,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
         <div class="r">
           <h2><span class="fr">Parfois, il se sent seul.</span></h2>
           
-          <p class="chapo fr">Au bout d’un moment, votre humain peut avoir envie de quelqu’un à sa taille. Regardez bien ce qu’il dessine sur les murs, c’est peut-être un indice sur celui ou celle qu’il aimerait rencontrer.</p>
+          <p class="chapo fr">Au bout d’un moment, votre humain se sentira seul. Mais en ouvrant l’œil, vous saurez ce qu’il veut.</p>
         </div>
         <div class="vue seule r"><img src="../media/pets.jpg" width="1600" height="900" loading="lazy" alt="Une petite humaine est assise devant un dessin qu’elle a fait sur le mur"></div>
       </div>
@@ -554,15 +543,10 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
     <div class="large">
       <h2 class="r"><span class="fr">Jouez ensemble.</span></h2>
       
-      <p class="chapo r fr">Une fois qu’il vous fait confiance, vous pouvez jouer ensemble à des petits jeux, comme cache-cache ou chifoumi. <span class="apres">D’autres jeux pour jouer avec vos humains arriveront plus tard.</span></p>
+      <p class="chapo r fr">Une fois qu’il vous fait confiance, jouez avec lui ! Il va adorer, c’est sûr.</p>
       <div class="paire">
         <div class="vue seule r"><img src="../media/play-1.jpg" width="1600" height="900" loading="lazy" alt="Chifoumi : l’humaine tend le poing sous la main de l’extraterrestre"></div>
         <div class="vue seule r" style="--d:.1s"><img src="../media/play-3.jpg" width="1600" height="900" loading="lazy" alt="Cache-cache : l’extraterrestre regarde par-dessus le mur d’une pièce vide"></div>
-      </div>
-      <div class="douceur r">
-        <h3><span class="fr">Un jeu tranquille qui reste à vos côtés</span></h3>
-        
-        <p class="chapo fr">Mon humain de compagnie est volontairement lent et doux. Vous pouvez le laisser ouvert dans un coin de l’écran pendant que vous faites autre chose, et revenir quand votre humain a besoin de vous.</p>
       </div>
     </div>
   </section>
@@ -577,36 +561,15 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
 
   <section id="route">
     <div class="large">
-      <h2 class="r"><span class="fr">Ce sur quoi je travaille.</span></h2>
-      <!-- ROADMAP. To add a line: copy one <li>…</li> inside the right column and change both texts (English, then French).
-           To move a line: cut it and paste it in another column. An empty column can stay empty. -->
-      <div class="route r">
-        <div>
-          <h3><span class="fr">En ce moment</span></h3>
-          <ul>
-            <li><span class="fr">Préparer la page Steam</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3><span class="fr">Juste après</span></h3>
-          <ul>
-            <li><span class="fr">Ouvrir la page Steam</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3><span class="fr">Plus tard</span></h3>
-          <ul>
-            <li><span class="fr">D’autres jeux pour jouer avec vos humains</span></li>
-          </ul>
-        </div>
-      </div>
+      <h2 class="r"><span class="fr">Feuille de route.</span></h2>
+      <p class="route r"><span class="fr">BIENTÔT</span></p>
     </div>
   </section>
 
   <!-- the addresses live in liens.js -->
   <section id="reseaux">
     <div class="large">
-      <h2 class="r"><span class="fr">Venez dire bonjour.</span></h2>
+      <h2 class="r"><span class="fr">Venez dire bonjour !</span></h2>
       
       <p class="chapo r fr">Voici tous les endroits où trouver le jeu, et moi avec.</p>
       <div class="cartes r">
@@ -630,7 +593,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
       <p class="puce r"><i></i><span class="fr">Bientôt disponible</span></p>
       <h2 class="r"><span class="fr">Envie de savoir quand il sort ?</span></h2>
       
-      <p class="chapo r fr">Mon humain de compagnie arrive sur PC. Laissez votre adresse et je vous écrirai à l’ouverture de la page Steam, puis à chaque grosse mise à jour.</p>
+      <p class="chapo r fr">Mon humain de compagnie arrive bientôt sur Steam. Laissez votre adresse et je vous dirai quand.</p>
       <form class="liste r" method="post" target="_blank" novalidate>
         <div class="champ">
           <input type="email" required autocomplete="email" placeholder="name@example.com" aria-label="Email">
@@ -639,7 +602,7 @@ a.reseau[href]:hover { transform: translateY(-4px) rotate(-.6deg); } a.reseau[hr
         </div>
         <p class="etat" role="status"></p>
         
-        <p class="mention fr">Votre adresse sert <a href="../legal/?l=fr" data-legal>uniquement à ces mails</a>. Chacun contient un lien pour vous désinscrire.</p>
+        <p class="mention fr">Votre adresse sert <a href="../legal/?l=fr" data-legal>uniquement à ça et aux grosses mises à jour du jeu</a>. Chaque mail contient un lien pour vous désinscrire.</p>
       </form>
     </div>
   </section>
